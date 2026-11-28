@@ -10,10 +10,13 @@
     },
     "P": {
       "item": "minecraft:phantom_membrane"
+    },
+    "S": {
+      "item": "deeperdarker:soul_crystal"
     }
   },
   "pattern": [
-    "PCP",
+    "PSP",
     "CEC",
     "PCP"
   ],
