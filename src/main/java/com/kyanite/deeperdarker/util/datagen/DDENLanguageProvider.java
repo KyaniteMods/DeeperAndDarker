@@ -37,11 +37,13 @@ public class DDENLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add("deeperdarker.discord", "Discord");
 
         translationBuilder.add("itemGroup.deeperdarker", "Deeper and Darker");
+        translationBuilder.add(DDItems.WARDEN_UPGRADE_SMITHING_TEMPLATE, "Smithing Template");
         translationBuilder.add("item.deeperdarker.smithing_template.warden_upgrade.applies_to", "Netherite Equipment");
         translationBuilder.add("item.deeperdarker.smithing_template.warden_upgrade.ingredients", "Reinforced Echo Shard");
         translationBuilder.add("item.deeperdarker.smithing_template.warden_upgrade.base_slot_description", "Add netherite armor, weapon, or tool");
         translationBuilder.add("item.deeperdarker.smithing_template.warden_upgrade.additions_slot_description", "Add Reinforced Echo Shard");
         translationBuilder.add("upgrade.deeperdarker.warden_upgrade", "Warden Upgrade");
+        translationBuilder.add(DDItems.GUARDIAN_UPGRADE_SMITHING_TEMPLATE, "Smithing Template");
         translationBuilder.add("item.deeperdarker.smithing_template.guardian_upgrade.applies_to", "Warden Equipment");
         translationBuilder.add("item.deeperdarker.smithing_template.guardian_upgrade.ingredients", "Soul of Virtue");
         translationBuilder.add("item.deeperdarker.smithing_template.guardian_upgrade.base_slot_description", "Add warden armor, weapon, or tool");
