@@ -4,7 +4,9 @@ import com.kyanite.deeperdarker.content.entities.overcastvessel.OvercastVessel;
 import com.kyanite.deeperdarker.content.entities.overcastvessel.OvercastVesselItem;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -42,6 +44,11 @@ public class OvercastVesselUseItemPhase extends OvercastVesselPhase {
     @Override
     public boolean shouldContinue(OvercastVessel vessel) {
         return !stacks.isEmpty();
+    }
+
+    @Override
+    public void start(OvercastVessel vessel) {
+        vessel.move(MoverType.SELF, new Vec3(0.0, -0.5, 0.0));
     }
 
     @Override

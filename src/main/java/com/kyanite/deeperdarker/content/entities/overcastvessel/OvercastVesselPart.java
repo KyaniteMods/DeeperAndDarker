@@ -1,12 +1,14 @@
 package com.kyanite.deeperdarker.content.entities.overcastvessel;
 
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.apache.commons.lang3.Validate;
@@ -85,6 +87,11 @@ public class OvercastVesselPart extends Entity {
             return false;
         }
         return parent.hurt(this, damageSource, f);
+    }
+
+    @Override
+    public void kill() {
+        parent.kill();
     }
 
     @Override
