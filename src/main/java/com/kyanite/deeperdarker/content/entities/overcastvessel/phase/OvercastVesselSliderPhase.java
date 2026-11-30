@@ -2,14 +2,12 @@ package com.kyanite.deeperdarker.content.entities.overcastvessel.phase;
 
 import com.kyanite.deeperdarker.content.entities.overcastvessel.OvercastVessel;
 import com.kyanite.deeperdarker.util.DDUtil;
-import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -23,6 +21,10 @@ public class OvercastVesselSliderPhase extends OvercastVesselPhase {
             Target.CODEC.optionalFieldOf("target").forGetter(phase -> phase.target),
             Codec.INT.fieldOf("move_time").forGetter(phase -> phase.moveTime)
     ).apply(instance, OvercastVesselSliderPhase::new));
+
+    public static final float VERTICAL_ANGER_PROBABILITY = 0.02f;
+    public static final float HORIZONTAL_ANGER_PROBABILITY = 0.1f;
+
     private final int maxPhaseTime;
     private int phaseTime;
     private Optional<Target> target;
@@ -46,7 +48,7 @@ public class OvercastVesselSliderPhase extends OvercastVesselPhase {
 
     public void initialize(OvercastVessel vessel) {
         vessel.setSnapToBlocks(false);
-        recalculateTargetAndDirection(vessel);
+        updateTarget(vessel);
     }
 
     @Override
@@ -59,104 +61,102 @@ public class OvercastVesselSliderPhase extends OvercastVesselPhase {
         if (vessel.level().isClientSide()) return;
         phaseTime++;
 
-        if (target.isEmpty() && !recalculateTargetAndDirection(vessel)) return;
+        if (target.isEmpty() && !updateTarget(vessel)) return;
 
         if (moveTime > 0) {
             moveTime--;
             return;
         }
 
-        Pair<Boolean, Vec3> slideResult = slideTowardTarget(vessel);
-        if (slideResult.getFirst()) {
-            if ((vessel.verticalCollision || vessel.horizontalCollision) && slideResult.getSecond().lengthSqr() > 0.002 && !vessel.isCracked(target.get().direction())) {
+        boolean slideResult = slideTowardTarget(vessel);
+        if (slideResult) {
+            if ((vessel.verticalCollision || vessel.horizontalCollision) && target.isPresent() && target.get().position().isEmpty() && !vessel.isCracked(target.get().direction())) {
                 vessel.crack(target.get().direction());
                 moveTime = 20;
             } else {
                 moveTime = 2;
             }
-            if (!recalculateTargetAndDirection(vessel)) return;
-            else vessel.playSound(vessel.getSlideSoundEvent());
+            Direction oldDirection = target.get().direction();
+            if (!updateTarget(vessel)) return;
+            else if (oldDirection != target.get().direction()) vessel.playSound(vessel.getSlideSoundEvent());
         }
 
         vessel.hurtPlayersInside();
     }
 
-    public Optional<Vec3> recalculateTarget(OvercastVessel vessel) {
+    public Optional<Vec3> getNextTargetPosition(OvercastVessel vessel) {
         if (vessel.getTarget() != null) {
             return Optional.of(vessel.getTarget().position());
         }
         return vessel.getHomePos() == null ? Optional.empty() : Optional.of(Vec3.atBottomCenterOf(vessel.getHomePos().pos()));
     }
 
-    public Direction updateDirection(OvercastVessel vessel, Vec3 target) {
+    public Direction getNextTargetDirection(OvercastVessel vessel, Vec3 target) {
         if (target.subtract(vessel.position()).y() > 0.5) {
             return Direction.UP;
         }
         return DDUtil.relativeDirection(target, vessel.getBoundingBox());
     }
 
-    protected boolean recalculateTargetAndDirection(OvercastVessel vessel) {
-        Optional<Vec3> position = recalculateTarget(vessel);
+    protected boolean updateTarget(OvercastVessel vessel) {
+        Optional<Vec3> position = getNextTargetPosition(vessel);
         if (position.isEmpty()) {
             target = Optional.empty();
             return false;
         }
-        Direction direction = updateDirection(vessel, position.get());
+        Direction direction = getNextTargetDirection(vessel, position.get());
 
         if (direction.getAxis().isHorizontal() && !isPathFree(vessel, direction)) {
             position = position.map(vec3 -> vec3.add(0.0, 1.0, 0.0));
-            updateDirection(vessel, position.get());
+            getNextTargetDirection(vessel, position.get());
         }
 
-        target = Optional.of(new Target(position.get(), direction));
+        float probability = direction.getAxis().isVertical() ? VERTICAL_ANGER_PROBABILITY : HORIZONTAL_ANGER_PROBABILITY;
+
+        if (vessel.getRandom().nextFloat() < probability) {
+            target = Optional.of(new Target(Optional.empty(), direction));
+        } else {
+            target = Optional.of(new Target(position, direction));
+        }
         return true;
     }
 
-    /**
-     * @return whether it stopped sliding and delta movement
-     */
-    protected Pair<Boolean, Vec3> slideTowardTarget(OvercastVessel vessel) {
-        if (target.isEmpty()) return Pair.of(true, Vec3.ZERO);
+    protected boolean slideTowardTarget(OvercastVessel vessel) {
+        if (target.isEmpty()) return true;
         Target target = this.target.get();
+        Direction.Axis axis = target.direction().getAxis();
+        Direction.AxisDirection axisDirection = target.direction().getAxisDirection();
 
         Vec3 deltaMovement = vessel.getDeltaMovement();
         Vec3 oldPosition = vessel.position();
-        Vec3 vectorToTarget = target.position().subtract(vessel.position()).multiply(
-                Mth.abs(target.direction().getStepX()),
-                Mth.abs(target.direction().getStepY()),
-                Mth.abs(target.direction().getStepZ())
-        );
-        Vec3 newDeltaMovement = new Vec3(
-                deltaMovement.x() + target.direction().getStepX() * 0.06,
-                deltaMovement.y() + target.direction().getStepY() * 0.06,
-                deltaMovement.z() + target.direction().getStepZ() * 0.06
-        );
-        double distanceToTarget = vectorToTarget.x() * target.direction().getStepX() + vectorToTarget.y() * target.direction().getStepY() + vectorToTarget.z() * target.direction().getStepZ();
-        double distanceToMovement = newDeltaMovement.x() * target.direction().getStepX() + newDeltaMovement.y() * target.direction().getStepY() + newDeltaMovement.z() * target.direction().getStepZ();
-        if (distanceToTarget < distanceToMovement) {
-            newDeltaMovement = vectorToTarget;
-        } else if (target.direction().getAxis().isHorizontal()) {
-            Optional<Vec3> newTargetOptional = recalculateTarget(vessel);
-            if (newTargetOptional.isPresent()) {
-                Vec3 newTarget = newTargetOptional.get();
-                this.target = this.target.map(original -> new Target(original.position().add(
-                        Mth.abs(original.direction().getStepX()) * (newTarget.x() - original.position().x()),
-                        Mth.abs(original.direction().getStepY()) * (newTarget.y() - original.position().y()),
-                        Mth.abs(original.direction().getStepZ()) * (newTarget.z() - original.position().z())
-                ), original.direction()));
-                target = this.target.get();
+        Vec3 newDeltaMovement = Vec3.ZERO.with(axis, deltaMovement.get(axis) + axisDirection.getStep() * 0.06);
+
+        boolean overshot = false;
+        if (target.position().isPresent()) {
+            double oldPoint = oldPosition.get(axis);
+            double newPoint = oldPoint + newDeltaMovement.get(axis);
+            double targetPoint = target.position().get().get(axis);
+
+            if (hasOvershot(oldPoint, newPoint, targetPoint)) {
+                newDeltaMovement = newDeltaMovement.with(axis, targetPoint - oldPoint);
+                overshot = true;
             }
         }
 
         vessel.setDeltaMovement(newDeltaMovement);
         vessel.move(MoverType.SELF, vessel.getDeltaMovement());
-        if ((vessel.getX() - target.position().x()) * target.direction().getStepX() == 0
-                && (vessel.getY() - target.position().y()) * target.direction().getStepY() == 0
-                && (vessel.getZ() - target.position().z()) * target.direction().getStepZ() == 0) {
-            vessel.setDeltaMovement(Vec3.ZERO);
-            return Pair.of(true, newDeltaMovement);
+
+        if (overshot) {
+            newDeltaMovement = Vec3.ZERO;
+            vessel.setDeltaMovement(newDeltaMovement);
         }
-        return Pair.of(vessel.position().equals(oldPosition), newDeltaMovement);
+
+        boolean changedDirection = false;
+        if (target.position().isPresent()) {
+            changedDirection = target.direction() != getNextTargetDirection(vessel, target.position().get());
+        }
+
+        return overshot || changedDirection || vessel.position().equals(oldPosition);
     }
 
     protected boolean isPathFree(OvercastVessel vessel, Direction direction) {
@@ -183,9 +183,13 @@ public class OvercastVesselSliderPhase extends OvercastVesselPhase {
         return OvercastVesselPhaseType.SLIDER;
     }
 
-    public record Target(Vec3 position, Direction direction) {
+    private static boolean hasOvershot(double oldPoint, double newPoint, double targetPoint) {
+        return (oldPoint <= targetPoint && newPoint >= targetPoint) || (oldPoint >= targetPoint && newPoint <= targetPoint);
+    }
+
+    public record Target(Optional<Vec3> position, Direction direction) {
         public static final Codec<Target> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                Vec3.CODEC.fieldOf("position").forGetter(Target::position),
+                Vec3.CODEC.optionalFieldOf("position").forGetter(Target::position),
                 Direction.CODEC.fieldOf("direction").forGetter(Target::direction)
         ).apply(instance, Target::new));
     }
