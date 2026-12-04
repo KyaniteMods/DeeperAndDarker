@@ -14,6 +14,7 @@ import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
@@ -66,7 +67,6 @@ public abstract class AbstractGolemBoss extends AbstractGolem implements Enemy {
         super.readAdditionalSaveData(compoundTag);
         if (!targetPlayers()) {
             reset();
-            setGolemSleeping(true);
         } else {
             setGolemSleeping(compoundTag.getBoolean(IS_GOLEM_SLEEPING_TAG));
         }
@@ -374,5 +374,11 @@ public abstract class AbstractGolemBoss extends AbstractGolem implements Enemy {
             }
             doHurtTarget(player);
         });
+    }
+
+    @Override
+    public boolean hurt(DamageSource damageSource, float f) {
+        if (damageSource.getEntity() instanceof LivingEntity livingEntity && livingEntity.getMainHandItem().is(ItemTags.PICKAXES)) f *= 2.5f;
+        return super.hurt(damageSource, f);
     }
 }

@@ -22,7 +22,8 @@ public class OvercastVesselSliderPhase extends OvercastVesselPhase {
             Codec.INT.fieldOf("move_time").forGetter(phase -> phase.moveTime)
     ).apply(instance, OvercastVesselSliderPhase::new));
 
-    public static final float VERTICAL_ANGER_PROBABILITY = 0.02f;
+    public static final float UP_ANGER_PROBABILITY = 0.0f;
+    public static final float DOWN_ANGER_PROBABILITY = 0.02f;
     public static final float HORIZONTAL_ANGER_PROBABILITY = 0.1f;
 
     private final int maxPhaseTime;
@@ -72,7 +73,8 @@ public class OvercastVesselSliderPhase extends OvercastVesselPhase {
         if (slideResult) {
             if ((vessel.verticalCollision || vessel.horizontalCollision) && target.isPresent() && target.get().position().isEmpty() && !vessel.isCracked(target.get().direction())) {
                 vessel.crack(target.get().direction());
-                moveTime = 20;
+                vessel.crack(target.get().direction().getOpposite());
+                moveTime = 60;
             } else {
                 moveTime = 2;
             }
@@ -111,7 +113,14 @@ public class OvercastVesselSliderPhase extends OvercastVesselPhase {
             getNextTargetDirection(vessel, position.get());
         }
 
-        float probability = direction.getAxis().isVertical() ? VERTICAL_ANGER_PROBABILITY : HORIZONTAL_ANGER_PROBABILITY;
+        float probability;
+        if (direction == Direction.UP) {
+            probability = UP_ANGER_PROBABILITY;
+        } else if (direction == Direction.DOWN) {
+            probability = DOWN_ANGER_PROBABILITY;
+        } else {
+            probability = HORIZONTAL_ANGER_PROBABILITY;
+        }
 
         if (vessel.getRandom().nextFloat() < probability) {
             target = Optional.of(new Target(Optional.empty(), direction));

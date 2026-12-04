@@ -152,10 +152,4 @@ public class BloomingGolem extends AbstractGolemBoss {
     public int getGolemMoveSpeed() {
         return (int) DDUtil.lerpLog(getHealth() / getMaxHealth(), MIN_SPEED, MAX_SPEED);
     }
-
-    @Override
-    public boolean hurt(DamageSource damageSource, float f) {
-        if (damageSource.getEntity() instanceof LivingEntity livingEntity && livingEntity.getMainHandItem().is(ItemTags.PICKAXES)) f *= 2.5f;
-        return super.hurt(damageSource, f);
-    }
 }

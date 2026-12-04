@@ -27,22 +27,22 @@ public class OvercastVesselPhaseManager extends BossPhaseManager<OvercastVessel,
         float healthPercentage = getBoss().getHealth() / getBoss().getMaxHealth();
         if (healthPercentage > 0.8f) {
             getPhases().add(new OvercastVesselUseItemPhase(DDItems.POTTY_SPAWN_EGG.getDefaultInstance()));
-            getPhases().add(new OvercastVesselIdlePhase(300));
-            getPhases().add(new OvercastVesselSliderPhase(400));
+            getPhases().add(new OvercastVesselIdlePhase(260));
+            getPhases().add(new OvercastVesselSliderPhase(600));
             getPhases().add(new OvercastVesselIdlePhase(140));
             getPhases().add(new OvercastVesselUseItemPhase(Items.BRICK.getDefaultInstance()));
             return true;
         } else if (healthPercentage > 0.5f) {
             getPhases().add(new OvercastVesselUseItemPhase(List.of(DDItems.POTTY_SPAWN_EGG.getDefaultInstance(), DDItems.POT_SPAWN_EGG.getDefaultInstance(), DDItems.POTTER_SPAWN_EGG.getDefaultInstance()), 10));
-            getPhases().add(new OvercastVesselIdlePhase(1400));
-            getPhases().add(new OvercastVesselSliderPhase(400));
+            getPhases().add(new OvercastVesselIdlePhase(1200));
+            getPhases().add(new OvercastVesselSliderPhase(600));
             getPhases().add(new OvercastVesselIdlePhase(120));
             getPhases().add(new OvercastVesselUseItemPhase(Items.BRICK.getDefaultInstance()));
             return true;
         } else {
             getPhases().add(new OvercastVesselUseItemPhase(List.of(DDItems.POTTY_SPAWN_EGG.getDefaultInstance(), DDItems.POTTY_SPAWN_EGG.getDefaultInstance(), DDItems.POT_SPAWN_EGG.getDefaultInstance(), DDItems.POTTER_SPAWN_EGG.getDefaultInstance()), 10));
-            getPhases().add(new OvercastVesselIdlePhase(1400));
-            getPhases().add(new OvercastVesselSliderPhase(600));
+            getPhases().add(new OvercastVesselIdlePhase(1200));
+            getPhases().add(new OvercastVesselSliderPhase(800));
             getPhases().add(new OvercastVesselIdlePhase(100));
             Optional<Holder<Item>> optional = Util.getRandomSafe(new ArrayList<>(StreamSupport.stream(BuiltInRegistries.ITEM.getTagOrEmpty(ItemTags.DECORATED_POT_SHERDS).spliterator(), false).collect(Collectors.toSet())), getBoss().getRandom());
             if (optional.isPresent()) {
