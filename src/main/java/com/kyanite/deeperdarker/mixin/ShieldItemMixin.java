@@ -1,6 +1,7 @@
 package com.kyanite.deeperdarker.mixin;
 
 import com.kyanite.deeperdarker.content.items.ShieldAugmentItem;
+import com.kyanite.deeperdarker.content.items.components.AugmentData;
 import com.kyanite.deeperdarker.content.items.components.DDDataComponents;
 import com.kyanite.deeperdarker.util.DDTags;
 import com.kyanite.deeperdarker.util.DDUtil;
@@ -157,24 +158,24 @@ public abstract class ShieldItemMixin {
             return false;
         }
 
-        if (!shield.getOrDefault(DDDataComponents.AUGMENT, ItemStack.EMPTY).isEmpty()) {
+        if (!DDUtil.getAugmentItem(shield).isEmpty()) {
             return false;
         }
 
-        shield.set(DDDataComponents.AUGMENT, stack.copyWithCount(1));
+        shield.set(DDDataComponents.AUGMENT, AugmentData.of(stack.copyWithCount(1)));
 
         return true;
     }
 
     @Unique
     private static Optional<ItemStack> removeStack(ItemStack shield) {
-        if (shield.getOrDefault(DDDataComponents.AUGMENT, ItemStack.EMPTY).isEmpty()) {
+        if (DDUtil.getAugmentItem(shield).isEmpty()) {
             return Optional.empty();
         }
 
-        ItemStack stack = shield.get(DDDataComponents.AUGMENT);
-        shield.set(DDDataComponents.AUGMENT, ItemStack.EMPTY);
-        return Optional.of(stack);
+        AugmentData data = shield.get(DDDataComponents.AUGMENT);
+        shield.set(DDDataComponents.AUGMENT, AugmentData.EMPTY);
+        return Optional.of(data.stack());
     }
 
     @ModifyReturnValue(method = "getTooltipImage", at = @At("RETURN"))

@@ -18,7 +18,7 @@ public class DDDataComponents {
     public static final DataComponentType<Unit> REINVOKED = register("reinvoked", DataComponentType.<Unit>builder().persistent(Unit.CODEC).networkSynchronized(StreamCodec.unit(Unit.INSTANCE)).build());
     public static final DataComponentType<Unit> NO_HORNS = register("no_horns", DataComponentType.<Unit>builder().persistent(Unit.CODEC).networkSynchronized(StreamCodec.unit(Unit.INSTANCE)).build());
     public static final DataComponentType<Unit> ACID_RESISTANT = register("acid_resistant", DataComponentType.<Unit>builder().persistent(Unit.CODEC).networkSynchronized(StreamCodec.unit(Unit.INSTANCE)).build());
-    public static final DataComponentType<ItemStack> AUGMENT = register("augment", DataComponentType.<ItemStack>builder().persistent(ItemStack.CODEC).networkSynchronized(ItemStack.STREAM_CODEC).build());
+    public static final DataComponentType<AugmentData> AUGMENT = register("augment", DataComponentType.<AugmentData>builder().persistent(AugmentData.CODEC).networkSynchronized(AugmentData.STREAM_CODEC).build());
 
     public static <T> DataComponentType<T> register(String id, DataComponentType<T> componentType) {
         return Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, DeeperDarker.id(id), componentType);

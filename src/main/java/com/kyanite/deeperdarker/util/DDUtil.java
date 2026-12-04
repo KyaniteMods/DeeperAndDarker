@@ -1,5 +1,6 @@
 package com.kyanite.deeperdarker.util;
 
+import com.kyanite.deeperdarker.content.items.components.AugmentData;
 import com.kyanite.deeperdarker.content.items.components.DDDataComponents;
 import com.kyanite.deeperdarker.world.otherside.OthersideDimension;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -213,12 +214,12 @@ public class DDUtil {
 
     public static void setAugmented(ItemStack stack) {
         if (!stack.has(DDDataComponents.AUGMENT)) {
-            stack.set(DDDataComponents.AUGMENT, ItemStack.EMPTY);
+            stack.set(DDDataComponents.AUGMENT, AugmentData.EMPTY);
         }
     }
 
     public static ItemStack getAugmentItem(ItemStack shield) {
-        return shield.getOrDefault(DDDataComponents.AUGMENT, ItemStack.EMPTY);
+        return shield.getOrDefault(DDDataComponents.AUGMENT, AugmentData.EMPTY).stack();
     }
 
     public static Stream<ItemStack> getStackAsStream(ItemStack shield) {
