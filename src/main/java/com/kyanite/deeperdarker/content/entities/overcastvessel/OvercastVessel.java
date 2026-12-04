@@ -9,6 +9,7 @@ import com.kyanite.deeperdarker.content.entities.overcastvessel.phase.OvercastVe
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -248,7 +249,7 @@ public class OvercastVessel extends AbstractGolemBoss {
         super.recreateFromPacket(clientboundAddEntityPacket);
         OvercastVesselPart[] parts = getSubEntities();
         for (int i = 0; i < parts.length; ++i) {
-            parts[i].setId(i + clientboundAddEntityPacket.getId());
+            parts[i].setId(clientboundAddEntityPacket.getId() + i + 1);
         }
     }
 }

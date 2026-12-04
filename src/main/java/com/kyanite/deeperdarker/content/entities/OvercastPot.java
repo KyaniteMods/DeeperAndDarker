@@ -2,6 +2,8 @@ package com.kyanite.deeperdarker.content.entities;
 
 import com.kyanite.deeperdarker.content.DDEffects;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -43,7 +45,7 @@ public class OvercastPot extends Monster {
     }
 
     public static AttributeSupplier createAttributes(int extraHealth) {
-        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 250 + extraHealth).add(Attributes.ATTACK_DAMAGE, 22).add(Attributes.MOVEMENT_SPEED, 0.3).build();
+        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 200 + extraHealth).add(Attributes.ATTACK_DAMAGE, 22).add(Attributes.MOVEMENT_SPEED, 0.3).build();
     }
 
     @Override
@@ -89,5 +91,11 @@ public class OvercastPot extends Monster {
 
     public @Nullable UUID getOwner() {
         return owner;
+    }
+
+    @Override
+    public boolean hurt(DamageSource damageSource, float f) {
+        if (damageSource.getEntity() instanceof LivingEntity livingEntity && livingEntity.getMainHandItem().is(ItemTags.PICKAXES)) f *= 2.5f;
+        return super.hurt(damageSource, f);
     }
 }
