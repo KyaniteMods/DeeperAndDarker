@@ -68,7 +68,7 @@ public class IceLilyBlock extends BushBlock {
         ItemStack stack = pContext.getItemInHand();
         CompoundTag tag = stack.getTag();
         if (tag == null || !tag.contains(IceLilyItem.HAS_FLOWER)) return super.getStateForPlacement(pContext);
-        return super.getStateForPlacement(pContext).setValue(HAS_FLOWER, false);
+        return super.getStateForPlacement(pContext).setValue(HAS_FLOWER, tag.getBoolean(IceLilyItem.HAS_FLOWER));
     }
 
     @Override
