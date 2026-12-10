@@ -41,12 +41,12 @@ public class WardenArmorItem extends ArmorItem {
         this.immunities = immunities;
     }
 
-    public static ItemAttributeModifiers createAttributes() {
-        ResourceLocation location = DeeperDarker.id("armor.warden");
+    public static ItemAttributeModifiers createAttributes(Holder<ArmorMaterial> material, String key) {
+        ResourceLocation location = DeeperDarker.id("armor." + key);
         return ItemAttributeModifiers.builder()
-                .add(Attributes.ARMOR, new AttributeModifier(location, DDArmorMaterials.WARDEN.value().getDefense(Type.LEGGINGS), AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.LEGS)
-                .add(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(location, DDArmorMaterials.WARDEN.value().toughness(), AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.LEGS)
-                .add(Attributes.KNOCKBACK_RESISTANCE, new AttributeModifier(location, DDArmorMaterials.WARDEN.value().knockbackResistance(), AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.LEGS)
+                .add(Attributes.ARMOR, new AttributeModifier(location, material.value().getDefense(Type.LEGGINGS), AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.LEGS)
+                .add(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(location, material.value().toughness(), AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.LEGS)
+                .add(Attributes.KNOCKBACK_RESISTANCE, new AttributeModifier(location, material.value().knockbackResistance(), AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.LEGS)
                 .add(Attributes.MOVEMENT_SPEED, new AttributeModifier(location, 0.05, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.LEGS).build();
     }
 
