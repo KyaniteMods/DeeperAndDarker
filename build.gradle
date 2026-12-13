@@ -44,8 +44,26 @@ repositories {
 	}
 	maven { url = "https://maven.parchmentmc.org" } // Parchment mappings
 
-	maven { url = "https://mvn.devos.one/releases" } // Porting Lib releases
-	maven { url = "https://mvn.devos.one/snapshots" } // Create and several dependencies
+	// Porting Lib releases
+	maven {
+		url = "https://mvn.devos.one/releases"
+		content {
+			includeGroupAndSubgroups "com.simibubi.create"
+			includeGroupAndSubgroups "io.github.tropheusj"
+			includeGroupAndSubgroups "com.tterrag.registrate_fabric"
+			includeGroupAndSubgroups "io.github.fabricators_of_create.Porting-Lib"
+		}
+	}
+	// Create and several dependencies
+	maven {
+		url = "https://mvn.devos.one/snapshots"
+		content {
+			includeGroupAndSubgroups "com.simibubi.create"
+			includeGroupAndSubgroups "io.github.tropheusj"
+			includeGroupAndSubgroups "com.tterrag.registrate_fabric"
+			includeGroupAndSubgroups "io.github.fabricators_of_create.Porting-Lib"
+		}
+	}
 	maven {
 		name "createmod maven"
 		url "https://maven.createmod.net/"
