@@ -15,6 +15,7 @@
     "BedTransmitterMixin",
     "BlockBehaviourToxicAirMixin",
     "BlockEntityTypeFixMixin",
+    "ChorusFruitMixin",
     "ContainerMenuMixin",
     "ContainerMixin",
     "DampensVibrationsTooltipMixin",
