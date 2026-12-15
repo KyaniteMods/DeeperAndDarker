@@ -50,8 +50,7 @@ public record CrystallizedAmberItemStack(ItemStack stack, float rotation) implem
         Block.popResource(level, pos, stack());
     }
 
-    public static Optional<CrystallizedAmberItemStack> createRandom(ServerLevel level, BlockPos pos) {
-        RandomSource random = RandomSource.create(pos.asLong());
+    public static Optional<CrystallizedAmberItemStack> createRandom(ServerLevel level, BlockPos pos, RandomSource random) {
         float rotation = random.nextFloat() * 180.0f;
 
         LootTable table = level.getServer().getLootData().getLootTable(DDChestLootTableProvider.CRYSTALLIZED_AMBER);

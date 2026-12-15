@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.util.random.SimpleWeightedRandomList;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -25,8 +26,8 @@ public interface CrystallizedAmberContent<T extends CrystallizedAmberContent<T>>
     Optional<Component> getDisplayName();
     default void onDestroy(Level level, BlockPos pos, BlockState state, @Nullable BlockEntity blockEntity) {}
 
-    static Optional<CrystallizedAmberContent<?>> getRandom(ServerLevel level, @Nullable BlockPos pos) {
-        return RANDOM_LIST.getRandom(level.getRandom())
-                .flatMap(wrapper -> wrapper.getData().get().createRandom(level, pos));
+    static Optional<CrystallizedAmberContent<?>> getRandom(ServerLevel level, @Nullable BlockPos pos, RandomSource random) {
+        return RANDOM_LIST.getRandom(random)
+                .flatMap(wrapper -> wrapper.getData().get().createRandom(level, pos, random));
     }
 }

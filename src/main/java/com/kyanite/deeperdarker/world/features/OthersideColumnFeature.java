@@ -29,7 +29,11 @@ public class OthersideColumnFeature extends Feature<ColumnFeatureConfiguration> 
         ColumnFeatureConfiguration config = pContext.config();
         WorldGenLevel level = pContext.level();
         BlockPos origin = pContext.origin();
-        RandomSource random = pContext.random();if(!level.getBlockState(origin).isAir()) return false;Optional<Column> scan = Column.scan(level, origin, 64, BlockBehaviour.BlockStateBase::isAir, blockState -> !blockState.isAir());
+        RandomSource random = pContext.random();
+
+        if(!level.getBlockState(origin).isAir()) return false;
+
+        Optional<Column> scan = Column.scan(level, origin, 64, BlockBehaviour.BlockStateBase::isAir, blockState -> !blockState.isAir());
         if(scan.isEmpty() || !(scan.get() instanceof Column.Range column)) return false;
         if(column.height() < 7) return false;
         if(!level.getBlockState(origin.atY(column.floor())).is(config.columnBase()) || !level.getBlockState(origin.atY(column.ceiling())).is(config.columnBase())) return false;
@@ -60,7 +64,7 @@ public class OthersideColumnFeature extends Feature<ColumnFeatureConfiguration> 
 
                 level.setBlock(pos, fossil ? state.setValue(CrystallizedAmberBlock.FOSSILIZED, true) : state, 3);
                 if (fossil && level.getBlockEntity(pos) instanceof CrystallizedAmberBlockEntity blockEntity) {
-                    CrystallizedAmberContent.getRandom(level.getLevel(), pos).ifPresent(blockEntity::setContent);
+                    CrystallizedAmberContent.getRandom(level.getLevel(), pos, random).ifPresent(blockEntity::setContent);
                 }
             } else {
                 level.setBlock(pos, config.block(), 3);

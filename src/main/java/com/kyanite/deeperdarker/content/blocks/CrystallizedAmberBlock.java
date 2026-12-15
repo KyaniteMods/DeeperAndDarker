@@ -68,7 +68,7 @@ public class CrystallizedAmberBlock extends BaseEntityBlock {
     public void onPlace(BlockState pState, Level level, BlockPos pos, BlockState pOldState, boolean pMovedByPiston) {
         if (level.isClientSide()) return;
         if(pState.getValue(FOSSILIZED) && !pState.is(pOldState.getBlock()) && level.getBlockEntity(pos) instanceof final CrystallizedAmberBlockEntity blockEntity) {
-            CrystallizedAmberContent.getRandom((ServerLevel) level, pos).ifPresent(blockEntity::setContent);
+            CrystallizedAmberContent.getRandom((ServerLevel) level, pos, level.getRandom()).ifPresent(blockEntity::setContent);
         }
     }
 
