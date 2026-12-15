@@ -66,8 +66,7 @@ public record CrystallizedAmberEntity(EntityType<?> type, float rotation) implem
         }
     }
 
-    public static Optional<CrystallizedAmberEntity> createRandom(BlockPos pos) {
-        RandomSource random = RandomSource.create(pos.asLong());
+    public static Optional<CrystallizedAmberEntity> createRandom(RandomSource random) {
         float rotation = random.nextFloat() * 180.0f;
         CrystallizedAmberEntity result = new CrystallizedAmberEntity(DDEntities.SCULK_LEECH, rotation);
         return Optional.of(result);

@@ -60,12 +60,11 @@ public record CrystallizedAmberItemStack(ItemStack stack, float rotation) implem
         Block.popResource(level, pos, stack());
     }
 
-    public static Optional<CrystallizedAmberItemStack> createRandom(ServerLevel level, BlockPos pos) {
-        RandomSource random = RandomSource.create(pos.asLong());
+    public static Optional<CrystallizedAmberItemStack> createRandom(ServerLevel level, BlockPos pos, RandomSource random) {
         float rotation = random.nextFloat() * 180.0f;
 
         LootTable table = level.getServer().reloadableRegistries().getLootTable(DDChestLootTableProvider.CRYSTALLIZED_AMBER);
-        List<ItemStack> list = table.getRandomItems(new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, pos.getCenter()).create(LootContextParamSets.CHEST), pos.asLong());
+        List<ItemStack> list = table.getRandomItems(new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, pos.getCenter()).create(LootContextParamSets.CHEST), random);
         if (!list.isEmpty()) {
             CrystallizedAmberItemStack result = new CrystallizedAmberItemStack(list.get(0), rotation);
             return Optional.of(result);
