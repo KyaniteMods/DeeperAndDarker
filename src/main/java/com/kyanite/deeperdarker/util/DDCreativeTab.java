@@ -322,6 +322,7 @@ public class DDCreativeTab {
         entries.accept(DDBlockItems.CORRUPTION_SOUL);
         entries.accept(DDBlockItems.PURITY_SOUL);
         entries.accept(DDBlockItems.VIRTUE_SOUL);
+        entries.accept(DDBlockItems.BLANK_SOUL);
         entries.accept(DDItems.ROYAL_SCEPTER);
         entries.accept(DDItems.DAINTY_KEY);
         entries.accept(DDItems.KEYBRAND);

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_blank_soul": {
+      "conditions": {
+        "items": [
+          {
+            "items": "deeperdarker:blank_soul"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "deeperdarker:corruption_soul_cloning"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_blank_soul"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "deeperdarker:corruption_soul_cloning"
+    ]
+  }
+}

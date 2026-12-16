@@ -259,6 +259,7 @@ public class DDENLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add(DDBlocks.CORRUPTION_SOUL_FIRE, "Soul of Corruption Fire");
         translationBuilder.add(DDBlocks.PURITY_SOUL_FIRE, "Soul of Purity Fire");
         translationBuilder.add(DDBlocks.VIRTUE_SOUL_FIRE, "Soul of Virtue Fire");
+        translationBuilder.add(DDBlocks.BLANK_SOUL_FIRE, "Blank Soul Fire");
         translationBuilder.add(DDBlocks.DEAD_MANS_CHEST, "Dead Man's Chest");
         translationBuilder.add(DeeperDarker.MOD_ID + ".container.dead_mans_chest", "Dead Man's Chest");
         translationBuilder.add(DeeperDarker.MOD_ID + ".container.double_dead_mans_chest", "Large Dead Man's Chest");
@@ -325,6 +326,7 @@ public class DDENLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add(DDBlockItems.CORRUPTION_SOUL, "Soul of Corruption");
         translationBuilder.add(DDBlockItems.PURITY_SOUL, "Soul of Purity");
         translationBuilder.add(DDBlockItems.VIRTUE_SOUL, "Soul of Virtue");
+        translationBuilder.add(DDBlockItems.BLANK_SOUL, "Blank Soul");
         translationBuilder.add(DDItems.ROYAL_SCEPTER, "Royal Scepter");
         translationBuilder.add(DDItems.GRIME_BALL, "Grime Ball");
         translationBuilder.add(DDItems.GRIME_BRICK, "Grime Brick");

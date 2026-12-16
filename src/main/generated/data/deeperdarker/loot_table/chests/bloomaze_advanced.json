@@ -81,6 +81,10 @@
             }
           ],
           "name": "deeperdarker:fragile_sculk_grime_bricks"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "deeperdarker:blank_soul"
         }
       ],
       "rolls": {

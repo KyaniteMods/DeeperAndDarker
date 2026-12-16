@@ -376,6 +376,7 @@ public class DDBlocks {
     public static final Block CORRUPTION_SOUL_FIRE = registerWithoutItem("corruption_soul_fire", new CorruptionSoulFireBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).noCollission().instabreak().lightLevel(blockState -> 15).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY)));
     public static final Block PURITY_SOUL_FIRE = registerWithoutItem("purity_soul_fire", new PuritySoulFireBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN).noCollission().instabreak().lightLevel(blockState -> 15).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY)));
     public static final Block VIRTUE_SOUL_FIRE = registerWithoutItem("virtue_soul_fire", new VirtueSoulFireBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).noCollission().instabreak().lightLevel(blockState -> 15).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY)));
+    public static final Block BLANK_SOUL_FIRE = registerWithoutItem("blank_soul_fire", new BlankSoulFireBlock(BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).noCollission().instabreak().lightLevel(blockState -> 15).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY)));
 
     public static final Block DEAD_MANS_CHEST = register("dead_mans_chest", new DeadMansChestBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.POLISHED_DEEPSLATE)));
     public static final Block SCULK_ALTAR = register("sculk_altar", new SculkAltarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.ENCHANTING_TABLE).explosionResistance(1200.0f)));

@@ -29,6 +29,7 @@ public class DDBlockItems {
     public static final Item CORRUPTION_SOUL = DDItems.register("corruption_soul", new CorruptionSoulItem(DDBlocks.CORRUPTION_SOUL_FIRE, new Item.Properties().rarity(Rarity.RARE).fireResistant(), DDParticleTypes.CORRUPTION_SOUL));
     public static final Item PURITY_SOUL = DDItems.register("purity_soul", new PuritySoulItem(DDBlocks.PURITY_SOUL_FIRE, new Item.Properties().rarity(Rarity.RARE).fireResistant(), DDParticleTypes.PURITY_SOUL));
     public static final Item VIRTUE_SOUL = DDItems.register("virtue_soul", new VirtueSoulItem(DDBlocks.VIRTUE_SOUL_FIRE, new Item.Properties().rarity(Rarity.RARE).fireResistant(), DDParticleTypes.VIRTUE_SOUL));
+    public static final Item BLANK_SOUL = DDItems.register("blank_soul", new SoulItem(DDBlocks.BLANK_SOUL_FIRE, new Item.Properties().rarity(Rarity.RARE).fireResistant(), DDParticleTypes.BLANK_SOUL));
 
     public static final Item ICE_LILY = DDItems.register("ice_lily", new IceLilyItem(DDBlocks.ICE_LILY, new Item.Properties()));
     public static final Item LILY_FLOWER = DDItems.register("lily_flower", new LilyFlowerItem(DDBlocks.LILY_FLOWER, new Item.Properties()));
