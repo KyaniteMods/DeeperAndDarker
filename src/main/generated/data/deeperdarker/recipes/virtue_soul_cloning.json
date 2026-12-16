@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "deeperdarker:blank_soul"
+    },
+    {
+      "item": "deeperdarker:virtue_soul"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "item": "deeperdarker:virtue_soul"
+  }
+}

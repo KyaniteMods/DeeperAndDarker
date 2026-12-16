@@ -273,6 +273,20 @@ public class DDRecipeProvider extends FabricRecipeProvider {
                 .pattern("BBB")
                 .unlockedBy(getHasName(DDItems.SCULK_BONE_SHARD), has(DDItems.SCULK_BONE_SHARD)).save(output);
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, DDItems.BLANK_SOUL, 3)
+                .define('S', ItemTags.SOUL_FIRE_BASE_BLOCKS)
+                .define('N', Items.NETHER_STAR)
+                .pattern("SSS")
+                .pattern("SNS")
+                .pattern("SSS")
+                .unlockedBy(getHasName(Items.NETHER_STAR), has(Items.NETHER_STAR)).save(output);
+
+        soulCloningRecipe(output, DDItems.PATIENCE_SOUL);
+        soulCloningRecipe(output, DDItems.FORTITUDE_SOUL);
+        soulCloningRecipe(output, DDItems.CORRUPTION_SOUL);
+        soulCloningRecipe(output, DDItems.PURITY_SOUL);
+        soulCloningRecipe(output, DDItems.VIRTUE_SOUL);
+
         SpecialRecipeBuilder.special(DDRecipeSerializers.SCULK_TRANSMITTER_DYE).save(output, "sculk_transmitter_dye");
         SpecialRecipeBuilder.special(DDRecipeSerializers.ACID_RESISTANT_ITEM).save(output, "acid_resistant_item");
         SpecialRecipeBuilder.special(DDRecipeSerializers.AUGMENT_SHIELD).save(output, "augment_shield");
@@ -434,5 +448,12 @@ public class DDRecipeProvider extends FabricRecipeProvider {
                 .pattern(" |")
                 .pattern(" |")
                 .unlockedBy(getHasName(ingot), has(ingot)).save(output);
+    }
+
+    private static void soulCloningRecipe(Consumer<FinishedRecipe> output, ItemLike soul) {
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, soul, 2)
+                .requires(DDItems.BLANK_SOUL)
+                .requires(soul)
+                .unlockedBy(getHasName(DDItems.BLANK_SOUL), has(DDItems.BLANK_SOUL)).save(output, DeeperDarker.id(BuiltInRegistries.ITEM.getKey(soul.asItem()).getPath() + "_cloning"));
     }
 }

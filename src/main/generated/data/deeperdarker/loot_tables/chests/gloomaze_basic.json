@@ -75,6 +75,10 @@
         {
           "type": "minecraft:item",
           "name": "deeperdarker:fragile_gloomslate_bricks"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "deeperdarker:blank_soul"
         }
       ],
       "rolls": {

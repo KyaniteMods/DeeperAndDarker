@@ -58,6 +58,7 @@ public class DDItems {
     public static final Item CORRUPTION_SOUL = register("corruption_soul", new CorruptionSoulItem(DDBlocks.CORRUPTION_SOUL_FIRE, new Item.Properties().rarity(Rarity.RARE).fireResistant(), DDParticleTypes.CORRUPTION_SOUL));
     public static final Item PURITY_SOUL = register("purity_soul", new PuritySoulItem(DDBlocks.PURITY_SOUL_FIRE, new Item.Properties().rarity(Rarity.RARE).fireResistant(), DDParticleTypes.PURITY_SOUL));
     public static final Item VIRTUE_SOUL = register("virtue_soul", new VirtueSoulItem(DDBlocks.VIRTUE_SOUL_FIRE, new Item.Properties().rarity(Rarity.RARE).fireResistant(), DDParticleTypes.VIRTUE_SOUL));
+    public static final Item BLANK_SOUL = register("blank_soul", new SoulItem(DDBlocks.BLANK_SOUL_FIRE, new Item.Properties().rarity(Rarity.RARE).fireResistant(), DDParticleTypes.BLANK_SOUL));
 
     public static final Item WARDEN_SHOVEL = register("warden_shovel", new ShovelItem(DDTiers.WARDEN, 1.5f, -3, new Item.Properties().rarity(Rarity.RARE).fireResistant()));
     public static final Item WARDEN_PICKAXE = register("warden_pickaxe", new PickaxeItem(DDTiers.WARDEN, 1, -2.8f, new Item.Properties().rarity(Rarity.RARE).fireResistant()));

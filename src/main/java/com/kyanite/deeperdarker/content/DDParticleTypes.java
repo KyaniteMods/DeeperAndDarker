@@ -16,6 +16,7 @@ public class DDParticleTypes {
     public static final SimpleParticleType CORRUPTION_SOUL = register("corruption_soul", FabricParticleTypes.simple());
     public static final SimpleParticleType PURITY_SOUL = register("purity_soul", FabricParticleTypes.simple());
     public static final SimpleParticleType VIRTUE_SOUL = register("virtue_soul", FabricParticleTypes.simple());
+    public static final SimpleParticleType BLANK_SOUL = register("blank_soul", FabricParticleTypes.simple());
     public static final SimpleParticleType DRIPPING_ACID = register("dripping_acid", FabricParticleTypes.simple());
     public static final SimpleParticleType FALLING_ACID = register("falling_acid", FabricParticleTypes.simple());
     public static final SimpleParticleType LANDING_ACID = register("landing_acid", FabricParticleTypes.simple());

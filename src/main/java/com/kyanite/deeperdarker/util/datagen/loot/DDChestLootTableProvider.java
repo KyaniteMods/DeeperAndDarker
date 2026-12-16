@@ -70,6 +70,8 @@ public class DDChestLootTableProvider extends SimpleFabricLootTableProvider {
                                 .apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 2))))
                         .add(LootItem.lootTableItem(DDBlocks.FRAGILE_SCULK_GRIME_BRICKS)
                                 .setWeight(1))
+                        .add(LootItem.lootTableItem(DDItems.BLANK_SOUL)
+                                .setWeight(1))
                 ));
         consumer.accept(BLOOMAZE_ADVANCED, LootTable.lootTable()
                 .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(5, 8))
@@ -91,6 +93,8 @@ public class DDChestLootTableProvider extends SimpleFabricLootTableProvider {
                         .add(LootItem.lootTableItem(DDBlocks.FRAGILE_SCULK_GRIME_BRICKS)
                                 .setWeight(1)
                                 .apply(SetItemCountFunction.setCount(UniformGenerator.between(3, 6))))
+                        .add(LootItem.lootTableItem(DDItems.BLANK_SOUL)
+                                .setWeight(1))
                 ));
         consumer.accept(BLOOMAZE_SECRET, LootTable.lootTable()
                 .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(4, 7))
@@ -108,6 +112,8 @@ public class DDChestLootTableProvider extends SimpleFabricLootTableProvider {
                         .add(LootItem.lootTableItem(DDItems.SCULK_BERRY_SPROUT)
                                 .setWeight(2))
                         .add(LootItem.lootTableItem(DDBlocks.FRAGILE_SCULK_GRIME_BRICKS)
+                                .setWeight(2))
+                        .add(LootItem.lootTableItem(DDItems.BLANK_SOUL)
                                 .setWeight(2))
                 )
                 .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0f))
@@ -131,6 +137,8 @@ public class DDChestLootTableProvider extends SimpleFabricLootTableProvider {
                                 .setWeight(2))
                         .add(LootItem.lootTableItem(DDBlocks.FRAGILE_GLOOMSLATE_BRICKS)
                                 .setWeight(1))
+                        .add(LootItem.lootTableItem(DDItems.BLANK_SOUL)
+                                .setWeight(1))
                 ));
         consumer.accept(GLOOMAZE_ADVANCED, LootTable.lootTable()
                 .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(5, 8))
@@ -152,6 +160,8 @@ public class DDChestLootTableProvider extends SimpleFabricLootTableProvider {
                         .add(LootItem.lootTableItem(DDBlocks.FRAGILE_GLOOMSLATE_BRICKS)
                                 .setWeight(1)
                                 .apply(SetItemCountFunction.setCount(UniformGenerator.between(3, 6))))
+                        .add(LootItem.lootTableItem(DDItems.BLANK_SOUL)
+                                .setWeight(1))
                 ));
         consumer.accept(GLOOMAZE_SECRET, LootTable.lootTable()
                 .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(4, 7))
@@ -169,6 +179,8 @@ public class DDChestLootTableProvider extends SimpleFabricLootTableProvider {
                         .add(LootItem.lootTableItem(DDItems.SCULK_BERRY_SPROUT)
                                 .setWeight(2))
                         .add(LootItem.lootTableItem(DDBlocks.FRAGILE_GLOOMSLATE_BRICKS)
+                                .setWeight(2))
+                        .add(LootItem.lootTableItem(DDItems.BLANK_SOUL)
                                 .setWeight(2))
                 )
                 .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0f))
