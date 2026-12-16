@@ -112,7 +112,8 @@ public class DeeperDarkerClient implements ClientModInitializer {
                 DDBlocks.FORTITUDE_SOUL_FIRE,
                 DDBlocks.CORRUPTION_SOUL_FIRE,
                 DDBlocks.PURITY_SOUL_FIRE,
-                DDBlocks.VIRTUE_SOUL_FIRE);
+                DDBlocks.VIRTUE_SOUL_FIRE,
+                DDBlocks.BLANK_SOUL_FIRE);
 
         BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.translucent(),
                 DDBlocks.CRYSTALLIZED_AMBER,
