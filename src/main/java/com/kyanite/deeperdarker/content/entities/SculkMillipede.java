@@ -62,7 +62,8 @@ public class SculkMillipede extends Floater implements RangedAttackMob {
     @Override
     public void aiStep() {
         super.aiStep();
-        bossEvent.setProgress(getTotalHealth() / getTotalMaxHealth());
+        if (getWorm() == null || getWorm().getGroup() == null) return;
+        bossEvent.setProgress(getWorm().getGroup().getHealth() / getWorm().getGroup().getMaxHealth());
     }
 
     @Override
@@ -76,7 +77,7 @@ public class SculkMillipede extends Floater implements RangedAttackMob {
             Set<ServerPlayer> set = new HashSet<>(bossEvent.getPlayers());
             List<ServerPlayer> list = serverLevel.players();
 
-            if (getWormHead() == this) {
+            if (getWorm().getGroup() != null && getWorm().getGroup().getFirst() != null && getWorm().getGroup().getFirst().equals(getUUID())) {
                 for (ServerPlayer player : list) {
                     if (!set.contains(player)) {
                         bossEvent.addPlayer(player);
@@ -121,13 +122,15 @@ public class SculkMillipede extends Floater implements RangedAttackMob {
         super.tick();
         updateBossEvent();
         level().getEntities(this, getBoundingBox().deflate(0.2), entity -> entity instanceof Player).forEach(this::doHurtTarget);
-        if (getWormHead() == this && level().getNearbyPlayers(TARGETING_CONDITIONS, this, getBoundingBox().inflate(64.0, 64.0, 64.0)).isEmpty()) {
-            executeOnEveryConnectedWormPart(Entity::discard);
+        if (!level().isClientSide()) {
+            if (!getWorm().isEmpty() && getWorm().getHead().equals(getUUID()) && level().getNearbyPlayers(TARGETING_CONDITIONS, this, getBoundingBox().inflate(64.0, 64.0, 64.0)).isEmpty()) {
+                new ArrayList<>(getWorm().getParts()).stream().map(uuid -> ((ServerLevel) level()).getEntity(uuid)).filter(Objects::nonNull).forEach(Entity::discard);
+            }
         }
 
         if (isBody() && level().getDifficulty() == Difficulty.HARD) {
             Player nearestPlayer = level().getNearestPlayer(this, 128.0f);
-            if (nearestPlayer != null && getRandom().nextInt(200 * (getWormParts().size() + 1)) == 0) {
+            if (nearestPlayer != null && getRandom().nextInt(200 * (getWorm().getParts().size() + 1)) == 0) {
                 performRangedAttack(nearestPlayer, 1.0f);
             }
         }
@@ -159,8 +162,8 @@ public class SculkMillipede extends Floater implements RangedAttackMob {
     }
 
     @Override
-    public void updateIsBody() {
-        super.updateIsBody();
+    public void updateIndex(int index) {
+        super.updateIndex(index);
         if (!isBody()) {
             AttributeInstance attackDamage = getAttribute(Attributes.ATTACK_DAMAGE);
             AttributeInstance armor = getAttribute(Attributes.ARMOR);

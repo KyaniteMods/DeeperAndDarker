@@ -5,28 +5,28 @@ import java.util.EnumSet;
 import com.kyanite.deeperdarker.content.entities.Floater;
 import net.minecraft.world.entity.ai.goal.Goal;
 
-public class FloaterInWormGoal
+public class InWormGoal
         extends Goal {
     public final Floater floater;
 
-    public FloaterInWormGoal(Floater floater) {
+    public InWormGoal(Floater floater) {
         this.floater = floater;
         setFlags(EnumSet.of(Goal.Flag.MOVE));
     }
 
     @Override
     public boolean canUse() {
-        return floater.isBody() && (floater.getNextWormPart() == null || floater.getNextWormPart().isAlive());
+        return floater.isBody();
     }
 
     @Override
     public boolean canContinueToUse() {
-        return floater.isBody() && (floater.getNextWormPart() == null || floater.getNextWormPart().isAlive());
+        return floater.isBody();
     }
 
     @Override
     public void stop() {
-        floater.leaveWorm();
+        floater.getWorm().split(floater.getUUID());
     }
 
     @Override

@@ -1,11 +1,13 @@
 package com.kyanite.deeperdarker.content.entities;
 
+import com.kyanite.deeperdarker.DeeperDarker;
 import com.kyanite.deeperdarker.content.DDCriteriaTriggers;
 import com.kyanite.deeperdarker.content.DDEntities;
-import com.kyanite.deeperdarker.content.entities.goals.FloaterInWormGoal;
+import com.kyanite.deeperdarker.content.entities.goals.InWormGoal;
+import com.kyanite.deeperdarker.content.entities.worm.Worm;
+import com.kyanite.deeperdarker.content.entities.worm.WormEntity;
+import com.kyanite.deeperdarker.content.entities.worm.WormLike;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -26,16 +28,10 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
-import java.util.function.Consumer;
-import java.util.function.Function;
-import java.util.stream.Collectors;
 
-public class Floater extends Vex {
-    public static final String NEXT_WORM_TAG = "next_worm";
-    public static final String WORM_HEAD_TAG = "worm_head";
+public class Floater extends Vex implements WormEntity {
+    public static final String WORM_TAG = "worm";
     public static final String SPECIAL_TAG = "special";
-    public static final String WORM_PARTS_TAG = "worm_parts";
-    public static final String TOTAL_MAX_HEALTH_TAG = "total_max_health";
 
     public static final int MAX_AGE = 3600;
 
@@ -43,35 +39,22 @@ public class Floater extends Vex {
     public static final EntityDataAccessor<Boolean> DATA_ID_IS_BODY = SynchedEntityData.defineId(Floater.class, EntityDataSerializers.BOOLEAN);
 
     @Nullable
-    private Floater nextWormPart;
-    @Nullable
-    private Floater previousWormPart;
-    @Nullable
-    private Floater wormHead;
-
-    @Nullable
-    private UUID nextWormPartUUID;
-    @Nullable
-    private UUID wormHeadUUID;
-
-    private HashSet<UUID> wormParts;
-
+    private WormLike wormLike;
     private int age;
-    private float totalMaxHealth;
 
     public Floater(EntityType<? extends Vex> entityType, Level level) {
         super(entityType, level);
-        wormParts = new HashSet<>();
-        wormParts.add(getUUID());
-        wormHeadUUID = getUUID();
-        setTotalMaxHealth(getMaxHealth());
+        if (level instanceof ServerLevel serverLevel) {
+            setWorm(new Worm(serverLevel, getUUID()));
+            getWorm().getGroup().finish();
+        }
         moveControl = new FloaterMoveControl(this);
     }
 
     @Override
     protected void registerGoals() {
         super.registerGoals();
-        goalSelector.addGoal(2, new FloaterInWormGoal(this));
+        goalSelector.addGoal(2, new InWormGoal(this));
         removeAllGoals(goal -> goal instanceof LookAtPlayerGoal);
         removeAllGoals(goal -> goal instanceof VexChargeAttackGoal);
         goalSelector.addGoal(4, new FloaterChargeAttackGoal());
@@ -94,30 +77,50 @@ public class Floater extends Vex {
         return true;
     }
 
-    protected void tickWorm() {
-        if (!isBody() || getNextWormPart() == null) {
-            if (hasPreviousWormPart()) previousWormPart.tickWorm();
-            return;
-        }
-        Floater floater = getNextWormPart();
-        double d = distanceTo(floater);
-        float f = floater.getBbWidth();
-        Vec3 vec3 = new Vec3(floater.getX() - getX(), floater.getY() - getY(), floater.getZ() - getZ()).normalize().scale(Math.max(d - f, 0.0));
+    @Override
+    public WormLike getWorm() {
+        return wormLike;
+    }
+
+    @Override
+    public void setWorm(@Nullable WormLike worm) {
+        this.wormLike = worm;
+    }
+
+    @Override
+    public void tickWormEntity(int index) {
+        if (index == 0) return;
+
+        Entity entity = getWorm().getEntity(index - 1);
+        if (entity == null) return;
+
+        double d = distanceTo(entity);
+        float f = entity.getBbWidth();
+        Vec3 vec3 = new Vec3(entity.getX() - getX(), entity.getY() - getY(), entity.getZ() - getZ()).normalize().scale(Math.max(d - f, 0.0));
         moveTo(getX() + vec3.x, getY() + vec3.y, getZ() + vec3.z);
-        getLookControl().setLookAt(floater, 90, 90);
-        if (hasPreviousWormPart()) previousWormPart.tickWorm();
+        getLookControl().setLookAt(entity, 90, 90);
+    }
+
+    @Override
+    public void updateIndex(int index) {
+        if (level().isClientSide()) return;
+        entityData.set(DATA_ID_IS_BODY, index > 0);
     }
 
     @Override
     protected void customServerAiStep() {
-        tickWorm();
+        if (getWorm() instanceof Worm worm) {
+            worm.tickWorm();
+        }
     }
 
     @Override
     public void tick() {
         super.tick();
-        if (getMaxAge().isPresent() && age++ >= getMaxAge().getAsInt() && isLeaderWormHead()) {
-            executeOnEveryConnectedWormPart(Entity::discard);
+        if (!level().isClientSide()) {
+            if (getMaxAge().isPresent() && age++ >= getMaxAge().getAsInt() && getWorm().getGroup().getFirst().equals(getUUID())) {
+                new ArrayList<>(getWorm().getParts()).stream().map(uuid -> ((ServerLevel) level()).getEntity(uuid)).filter(Objects::nonNull).forEach(Entity::discard);
+            }
         }
     }
 
@@ -179,110 +182,20 @@ public class Floater extends Vex {
         }
     }
 
-    // Disconnects this segment of the worm, from this to all previous parts
-    public void leaveWorm() {
-        if (nextWormPart != null) {
-            nextWormPart.previousWormPart = null;
-        }
-        nextWormPart = null;
-        setNextWormPartUUID(null);
-    }
-
-    // Joins a worm tail
-    public void joinWorm(Floater floater) {
-        if (this == floater) return;
-
-        setNextWormPartUUID(floater.getUUID());
-        nextWormPart = floater;
-        nextWormPart.previousWormPart = this;
-        executeOnEveryConnectedWormPart((floater1) -> floater1.wormHeadUUID = floater.wormHeadUUID);
-        nextWormPart.getWormParts().addAll(getWormParts());
-    }
-
-    public boolean hasPreviousWormPart() {
-        return previousWormPart != null;
-    }
-
-    public boolean isLeaderWormHead() {
-        return hasPreviousWormPart() && !isBody();
-    }
-
-    public void setNextWormPartUUID(@Nullable UUID nextWormPartUUID) {
-        this.nextWormPartUUID = nextWormPartUUID;
-        updateIsBody();
-    }
-
-    @Nullable
-    public Floater getNextWormPart() {
-        if (nextWormPart == null && isBody() && level() instanceof ServerLevel serverLevel) {
-            Entity nextPart = serverLevel.getEntity(nextWormPartUUID);
-            if (nextPart instanceof Floater floater) {
-                joinWorm(floater);
-            }
-        }
-        return nextWormPart;
-    }
-
-    public Floater getWormHead() {
-        if (wormHeadUUID == getUUID() || wormHeadUUID == null) return this;
-        if (wormHead == null && level() instanceof ServerLevel serverLevel) {
-            Entity nextPart = serverLevel.getEntity(wormHeadUUID);
-            if (nextPart instanceof Floater floater) {
-                wormHead = floater;
-            }
-        }
-        return wormHead == null ? this : wormHead;
-    }
-
-    public void setWormParts(HashSet<UUID> wormParts) {
-        this.wormParts = wormParts;
-    }
-
-    public HashSet<UUID> getWormParts() {
-        return wormParts;
-    }
-
-    public void executeOnEveryConnectedWormPart(Consumer<Floater> consumer) {
-        Floater previous = previousWormPart;
-        consumer.accept(this);
-        if (previous != null) previous.executeOnEveryConnectedWormPart(consumer);
-    }
-
-    public Set<Floater> getWormPartEntities() {
-        if (!(level() instanceof ServerLevel serverLevel)) return Set.of();
-        return getWormParts().stream()
-                .map(serverLevel::getEntity)
-                .filter(Objects::nonNull)
-                .filter(floater -> floater instanceof Floater)
-                .map(floater -> (Floater) floater)
-                .collect(Collectors.toSet());
-    }
-
-    public double executeOnEveryWormPart(Function<Floater, Double> function) {
-        if (!(level() instanceof ServerLevel serverLevel)) return 0;
-        return getWormParts().stream().map(serverLevel::getEntity)
-                .mapToDouble(floater -> floater instanceof Floater ? function.apply((Floater) floater) : 0.0f)
-                .sum();
-    }
-
-    public void executeOnEveryWormPart(Consumer<Floater> consumer) {
-        if (!(level() instanceof ServerLevel serverLevel)) return;
-        getWormParts().stream()
-                .map(serverLevel::getEntity)
-                .forEach(floater -> {
-                    if (floater instanceof Floater) {
-                        consumer.accept((Floater) floater);
-                    }
-                });
-    }
-
-    public float getTotalHealth() {
-        return (float) executeOnEveryWormPart(floater -> (double) floater.getHealth());
-    }
-
     public boolean isLastRemaining() {
-        Floater head = getWormHead();
-        return head.getWormPartEntities().stream().filter(floater -> !floater.isDeadOrDying()).findFirst().isEmpty();
+        if (level().isClientSide()) {
+            return false;
+        }
+        final ServerLevel serverLevel = (ServerLevel) level();
+        for (UUID worm : getWorm().getGroup().getWorms()) {
+            if (serverLevel.getEntity(worm) instanceof WormEntity wormEntity) {
+                if (wormEntity.getWorm().getParts().stream().map(serverLevel::getEntity)
+                        .anyMatch(entity -> entity instanceof LivingEntity livingEntity && !livingEntity.isDeadOrDying())) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 
     public static Floater generateWorm(int size, double x, double y, double z, ServerLevel level) {
@@ -303,14 +216,12 @@ public class Floater extends Vex {
             T tail = entityType.create(level);
             if (tail != null) {
                 tail.moveTo(x, y, z);
-                tail.joinWorm(parent);
-                tail.setWormParts(head.getWormParts());
-                tail.getWormParts().add(tail.getUUID());
-                head.setTotalMaxHealth(head.getTotalMaxHealth() + tail.getTotalMaxHealth());
+                parent.getWorm().add(tail);
                 parent = tail;
                 level.addFreshEntity(tail);
             }
         }
+        head.getWorm().getGroup().finish();
         return parent;
     }
 
@@ -340,19 +251,10 @@ public class Floater extends Vex {
     @Override
     public void addAdditionalSaveData(CompoundTag compoundTag) {
         super.addAdditionalSaveData(compoundTag);
-        if (nextWormPartUUID != null) {
-            compoundTag.putUUID(NEXT_WORM_TAG, nextWormPartUUID);
-        }
-        if (wormHeadUUID != null) {
-            compoundTag.putUUID(WORM_HEAD_TAG, wormHeadUUID);
-        }
-        compoundTag.putFloat(TOTAL_MAX_HEALTH_TAG, totalMaxHealth);
-        if (!wormParts.isEmpty()) {
-            ListTag listTag = new ListTag();
-            for (UUID uuid : wormParts) {
-                listTag.add(StringTag.valueOf(uuid.toString()));
-            }
-            compoundTag.put(WORM_PARTS_TAG, listTag);
+        if (!level().isClientSide()) {
+            CompoundTag wormTag = new CompoundTag();
+            getWorm().save(getUUID(), wormTag);
+            compoundTag.put(WORM_TAG, wormTag);
         }
         compoundTag.putBoolean(SPECIAL_TAG, isSpecial());
     }
@@ -360,20 +262,8 @@ public class Floater extends Vex {
     @Override
     public void readAdditionalSaveData(CompoundTag compoundTag) {
         super.readAdditionalSaveData(compoundTag);
-        if (compoundTag.hasUUID(NEXT_WORM_TAG)) {
-            setNextWormPartUUID(compoundTag.getUUID(NEXT_WORM_TAG));
-        }
-        if (compoundTag.hasUUID(WORM_HEAD_TAG)) {
-            wormHeadUUID = compoundTag.getUUID(WORM_HEAD_TAG);
-        }
-        totalMaxHealth = compoundTag.getFloat(TOTAL_MAX_HEALTH_TAG);
-        if (compoundTag.contains(WORM_PARTS_TAG)) {
-            wormParts = new HashSet<>();
-            ListTag listTag = compoundTag.getList(WORM_PARTS_TAG, Tag.TAG_STRING);
-            for (int i = 0; i < listTag.size(); i++) {
-                UUID uuid = UUID.fromString(listTag.getString(i));
-                wormParts.add(uuid);
-            }
+        if (level() instanceof ServerLevel serverLevel && compoundTag.contains(WORM_TAG, Tag.TAG_COMPOUND)) {
+            setWorm(WormLike.load(serverLevel, compoundTag.getCompound(WORM_TAG)));
         }
         setSpecial(compoundTag.getBoolean(SPECIAL_TAG));
     }
@@ -386,20 +276,8 @@ public class Floater extends Vex {
         return entityData.get(DATA_ID_SPECIAL);
     }
 
-    public void updateIsBody() {
-        entityData.set(DATA_ID_IS_BODY, nextWormPartUUID != null);
-    }
-
     public boolean isBody() {
         return entityData.get(DATA_ID_IS_BODY);
-    }
-
-    public void setTotalMaxHealth(float totalMaxHealth) {
-        this.totalMaxHealth = totalMaxHealth;
-    }
-
-    public float getTotalMaxHealth() {
-        return totalMaxHealth;
     }
 
     public void onWormRemoved(RemovalReason removalReason) {
@@ -416,16 +294,11 @@ public class Floater extends Vex {
 
     public void remove(RemovalReason removalReason, Floater oldHead, @Nullable Floater newHead) {
         if (oldHead == this && newHead != null && oldHead != newHead) {
-            executeOnEveryWormPart(floater -> {
-                floater.wormHeadUUID = newHead.getUUID();
-                floater.wormHead = newHead;
-            });
-            newHead.setWormParts(getWormParts());
-            newHead.setTotalMaxHealth(getTotalMaxHealth());
+            newHead.setWorm(getWorm());
         }
 
         if (newHead != null) {
-            newHead.getWormParts().remove(getUUID());
+            newHead.getWorm().disconnect(getUUID());
         } else {
             onWormRemoved(removalReason);
         }
@@ -435,25 +308,17 @@ public class Floater extends Vex {
     public void remove(RemovalReason removalReason) {
         super.remove(removalReason);
 
-        leaveWorm();
+        if (level().isClientSide()) return;
 
-        if (previousWormPart != null) {
-            previousWormPart.setNextWormPartUUID(null);
-        }
-
-        Floater newHead;
-        Floater head = getWormHead();
-        if (head == this) {
-            if (previousWormPart != null) {
-                newHead = previousWormPart;
-            } else {
-                newHead = getWormPartEntities().stream().filter(floater -> !floater.isDeadOrDying()).findFirst().orElse(null);
-            }
+        if (getWorm().isEmpty()) {
+            DeeperDarker.LOGGER.error("Worm is empty when removing entity");
         } else {
-            newHead = head;
-        }
+            Floater oldHead = (Floater) getWorm().getEntity(0);
+            getWorm().disconnect(getUUID());
+            Floater newHead = getWorm().isEmpty() ? null : (Floater) getWorm().getEntity(0);
 
-        remove(removalReason, head, newHead);
+            remove(removalReason, oldHead, newHead);
+        }
     }
 
     @Override
