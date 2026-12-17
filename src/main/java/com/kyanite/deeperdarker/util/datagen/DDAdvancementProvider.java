@@ -247,7 +247,7 @@ public class DDAdvancementProvider extends FabricAdvancementProvider {
 
         AdvancementHolder killSculkMillipede = Advancement.Builder.advancement().parent(killOverseer)
                 .display(
-                        DDBlockItems.VIRTUE_SOUL,
+                        DDBlockItems.PURITY_SOUL,
                         Component.translatable(id + "kill_sculk_millipede.title"),
                         Component.translatable(id + "kill_sculk_millipede.description"),
                         null,
