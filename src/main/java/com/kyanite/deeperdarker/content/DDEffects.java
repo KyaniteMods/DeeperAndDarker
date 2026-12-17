@@ -73,8 +73,12 @@ public class DDEffects {
             boolean converted = SculkConversionRegistry.purityConversion(livingEntity);
             if (!converted) {
                 if (livingEntity.getType().is(DDTags.EntityTypes.SCULK)) {
-                    livingEntity.addEffect(new MobEffectInstance(MobEffects.WITHER, 100, 0));
-                    livingEntity.addEffect(new MobEffectInstance(MobEffects.HARM, 1, 8));
+                    if (!livingEntity.getType().is(DDTags.EntityTypes.PURITY_RESISTANT)) {
+                        livingEntity.addEffect(new MobEffectInstance(MobEffects.WITHER, 100, 0));
+                        livingEntity.addEffect(new MobEffectInstance(MobEffects.HARM, 1, 8));
+                    } else {
+                        livingEntity.addEffect(new MobEffectInstance(MobEffects.HARM, 1, 0));
+                    }
                 } else {
                     livingEntity.removeEffect(MobEffects.DARKNESS);
                     livingEntity.removeEffect(MobEffects.WITHER);
