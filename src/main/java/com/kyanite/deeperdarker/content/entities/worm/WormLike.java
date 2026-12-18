@@ -1,7 +1,7 @@
 package com.kyanite.deeperdarker.content.entities.worm;
 
+import com.kyanite.deeperdarker.util.UuidEntityGetter;
 import net.minecraft.nbt.*;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import org.jetbrains.annotations.Nullable;
 
@@ -29,7 +29,7 @@ public interface WormLike {
     @Nullable Entity getEntity(int index);
     WormGroup getGroup();
     void save(UUID uuid, CompoundTag tag);
-    static WormLike load(ServerLevel level, CompoundTag tag) {
+    static WormLike load(UuidEntityGetter level, CompoundTag tag) {
         if (tag.contains(WormReference.HEAD_TAG)) {
             return new WormReference(level, tag.getUUID(WormReference.HEAD_TAG));
         } else {
