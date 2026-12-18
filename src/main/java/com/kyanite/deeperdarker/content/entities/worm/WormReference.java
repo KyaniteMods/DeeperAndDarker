@@ -1,15 +1,15 @@
 package com.kyanite.deeperdarker.content.entities.worm;
 
+import com.kyanite.deeperdarker.util.UuidEntityGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-public record WormReference(ServerLevel level, UUID head) implements WormLike {
+public record WormReference(UuidEntityGetter level, UUID head) implements WormLike {
     public static final String HEAD_TAG = "head";
 
     @Override

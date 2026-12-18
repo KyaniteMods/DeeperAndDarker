@@ -1,11 +1,11 @@
 package com.kyanite.deeperdarker.content.entities.worm;
 
 import com.kyanite.deeperdarker.DeeperDarker;
+import com.kyanite.deeperdarker.util.UuidEntityGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
-import net.minecraft.server.level.ServerLevel;
 
 import java.util.ArrayList;
 import java.util.UUID;
@@ -13,23 +13,23 @@ import java.util.UUID;
 public class WormGroup {
     public static final String WORMS_TAG = "worms";
     public static final String MAX_HEALTH_TAG = "max_health";
-    private ServerLevel level;
+    private UuidEntityGetter entityGetter;
     private ArrayList<UUID> worms;
     private float maxHealth;
 
-    public WormGroup(ServerLevel level) {
-        this.level = level;
+    public WormGroup(UuidEntityGetter entityGetter) {
+        this.entityGetter = entityGetter;
         worms = new ArrayList<>();
     }
 
-    public WormGroup(ServerLevel level, ArrayList<UUID> worms, float maxHealth) {
-        this.level = level;
+    public WormGroup(UuidEntityGetter entityGetter, ArrayList<UUID> worms, float maxHealth) {
+        this.entityGetter = entityGetter;
         this.worms = worms;
         this.maxHealth = maxHealth;
     }
 
     public static WormGroup of(Worm worm) {
-        WormGroup group = new WormGroup(worm.level);
+        WormGroup group = new WormGroup(worm.entityGetter);
         group.add(worm);
         return group;
     }
@@ -41,7 +41,7 @@ public class WormGroup {
     public void add(WormGroup group) {
         for (UUID head : group.worms) {
             addRaw(head);
-            if (level.getEntity(head) instanceof WormEntity wormEntity) {
+            if (entityGetter.getEntity(head) instanceof WormEntity wormEntity) {
                 ((Worm) wormEntity.getWorm()).group = this;
             }
         }
@@ -71,7 +71,7 @@ public class WormGroup {
     public void finish() {
         maxHealth = 0.0f;
         for (UUID head : worms) {
-            if (level.getEntity(head) instanceof WormEntity wormEntity) {
+            if (entityGetter.getEntity(head) instanceof WormEntity wormEntity) {
                 maxHealth += wormEntity.getWorm().calculateMaxHealth();
             }
         }
@@ -91,7 +91,7 @@ public class WormGroup {
     public float getHealth() {
         float health = 0.0f;
         for (UUID head : worms) {
-            if (level.getEntity(head) instanceof WormEntity wormEntity) {
+            if (entityGetter.getEntity(head) instanceof WormEntity wormEntity) {
                 health += wormEntity.getWorm().getHealth();
             }
         }
@@ -111,7 +111,7 @@ public class WormGroup {
         tag.putFloat(MAX_HEALTH_TAG, maxHealth);
     }
 
-    public static WormGroup load(ServerLevel level, CompoundTag tag) {
+    public static WormGroup load(UuidEntityGetter entityGetter, CompoundTag tag) {
         ListTag wormsTag = tag.getList(WORMS_TAG, ListTag.TAG_INT_ARRAY);
         ArrayList<UUID> worms = new ArrayList<>();
         for (Tag value : wormsTag) {
@@ -119,6 +119,6 @@ public class WormGroup {
             worms.add(uuid);
         }
         float maxHealth = tag.getFloat(MAX_HEALTH_TAG);
-        return new WormGroup(level, worms, maxHealth);
+        return new WormGroup(entityGetter, worms, maxHealth);
     }
 }

@@ -43,6 +43,9 @@
 		"loom:injected_interfaces": {
 			"net/minecraft/class_1297": [
 				"com/kyanite/deeperdarker/content/fluids/EntityInAcid"
+			],
+			"net/minecraft/class_3218": [
+				"com/kyanite/deeperdarker/util/UuidEntityGetter"
 			]
 		},
 		"modmenu": {

@@ -1,10 +1,10 @@
 package com.kyanite.deeperdarker.content.entities.worm;
 
 import com.kyanite.deeperdarker.DeeperDarker;
+import com.kyanite.deeperdarker.util.UuidEntityGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtUtils;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.Nullable;
@@ -18,26 +18,26 @@ public class Worm implements WormLike {
     public static final String GROUP_TAG = "group";
     public static final String PARTS_TAG = "parts";
 
-    protected final ServerLevel level;
+    protected final UuidEntityGetter entityGetter;
     public WormGroup group;
     public final ArrayList<UUID> parts;
 
-    public Worm(ServerLevel level, UUID uuid) {
-        this.level = level;
+    public Worm(UuidEntityGetter entityGetter, UUID uuid) {
+        this.entityGetter = entityGetter;
         parts = new ArrayList<>();
         parts.add(uuid);
-        group = new WormGroup(level);
+        group = new WormGroup(entityGetter);
         group.add(this);
     }
 
-    public Worm(ServerLevel level, ArrayList<UUID> parts) {
-        this.level = level;
+    public Worm(UuidEntityGetter entityGetter, ArrayList<UUID> parts) {
+        this.entityGetter = entityGetter;
         this.parts = parts;
         group = WormGroup.of(this);
     }
 
-    public Worm(ServerLevel level, ArrayList<UUID> parts, WormGroup group) {
-        this.level = level;
+    public Worm(UuidEntityGetter entityGetter, ArrayList<UUID> parts, WormGroup group) {
+        this.entityGetter = entityGetter;
         this.parts = parts;
         this.group = group;
     }
@@ -56,9 +56,9 @@ public class Worm implements WormLike {
     public void add(UUID uuid) {
         int index = parts.size();
         parts.add(uuid);
-        if (level.getEntity(uuid) instanceof WormEntity wormEntity) {
+        if (entityGetter.getEntity(uuid) instanceof WormEntity wormEntity) {
             wormEntity.getWorm().remove(uuid);
-            wormEntity.setWorm(new WormReference(level, getHead()));
+            wormEntity.setWorm(new WormReference(entityGetter, getHead()));
             wormEntity.updateIndex(index);
         }
     }
@@ -69,7 +69,7 @@ public class Worm implements WormLike {
         parts.add(entity.getUUID());
         if (entity instanceof WormEntity wormEntity) {
             wormEntity.getWorm().remove(entity.getUUID());
-            wormEntity.setWorm(new WormReference(level, getHead()));
+            wormEntity.setWorm(new WormReference(entityGetter, getHead()));
             wormEntity.updateIndex(index);
         }
     }
@@ -79,8 +79,8 @@ public class Worm implements WormLike {
         if (index >= parts.size()) return;
         UUID uuid = parts.get(index);
         parts.remove(index);
-        if (level.getEntity(uuid) instanceof WormEntity wormEntity) {
-            wormEntity.setWorm(new Worm(level, uuid));
+        if (entityGetter.getEntity(uuid) instanceof WormEntity wormEntity) {
+            wormEntity.setWorm(new Worm(entityGetter, uuid));
             wormEntity.updateIndex(0);
         }
         if (index == 0) updateHead(uuid);
@@ -91,8 +91,8 @@ public class Worm implements WormLike {
         if (!parts.contains(uuid)) return;
         int index = parts.indexOf(uuid);
         parts.remove(uuid);
-        if (level.getEntity(uuid) instanceof WormEntity wormEntity) {
-            wormEntity.setWorm(new Worm(level, uuid));
+        if (entityGetter.getEntity(uuid) instanceof WormEntity wormEntity) {
+            wormEntity.setWorm(new Worm(entityGetter, uuid));
             wormEntity.updateIndex(0);
         }
         if (index == 0) updateHead(uuid);
@@ -104,7 +104,7 @@ public class Worm implements WormLike {
         int index = parts.indexOf(entity.getUUID());
         parts.remove(entity.getUUID());
         if (entity instanceof WormEntity wormEntity) {
-            wormEntity.setWorm(new Worm(level, entity.getUUID()));
+            wormEntity.setWorm(new Worm(entityGetter, entity.getUUID()));
             wormEntity.updateIndex(0);
         }
         if (index == 0) updateHead(entity.getUUID());
@@ -114,11 +114,11 @@ public class Worm implements WormLike {
         if (!parts.isEmpty()) {
             for (int i = 0; i < parts.size(); i++) {
                 UUID uuid = parts.get(i);
-                if (level.getEntity(uuid) instanceof WormEntity wormEntity) {
+                if (entityGetter.getEntity(uuid) instanceof WormEntity wormEntity) {
                     if (i == 0) {
                         wormEntity.setWorm(this);
                     } else {
-                        wormEntity.setWorm(new WormReference(level, parts.get(0)));
+                        wormEntity.setWorm(new WormReference(entityGetter, parts.get(0)));
                     }
                     wormEntity.updateIndex(i);
                 }
@@ -149,7 +149,7 @@ public class Worm implements WormLike {
     public float getHealth() {
         float health = 0.0f;
         for (UUID uuid : getParts()) {
-            if (level.getEntity(uuid) instanceof LivingEntity livingEntity) {
+            if (entityGetter.getEntity(uuid) instanceof LivingEntity livingEntity) {
                 health += livingEntity.getHealth();
             }
         }
@@ -160,7 +160,7 @@ public class Worm implements WormLike {
     public float calculateMaxHealth() {
         float maxHealth = 0.0f;
         for (UUID uuid : getParts()) {
-            if (level.getEntity(uuid) instanceof LivingEntity livingEntity) {
+            if (entityGetter.getEntity(uuid) instanceof LivingEntity livingEntity) {
                 maxHealth += livingEntity.getMaxHealth();
             }
         }
@@ -179,9 +179,9 @@ public class Worm implements WormLike {
         UUID uuid = getParts().get(index);
         List<UUID> subList = getParts().subList(index, getParts().size());
         Worm newWorm = null;
-        if (level.getEntity(uuid) instanceof WormEntity wormEntity) {
+        if (entityGetter.getEntity(uuid) instanceof WormEntity wormEntity) {
             ArrayList<UUID> newList = new ArrayList<>(subList);
-            newWorm = new Worm(level, newList, group);
+            newWorm = new Worm(entityGetter, newList, group);
             group.add(newWorm);
             wormEntity.setWorm(newWorm);
             newWorm.updateHead(null);
@@ -201,7 +201,6 @@ public class Worm implements WormLike {
     @Override
     public Optional<WormLike> disconnect(int index) {
         Optional<WormLike> worm = split(index + 1);
-        worm.ifPresent(wormLike -> wormLike.remove(0));
         remove(index);
         return worm;
     }
@@ -217,7 +216,7 @@ public class Worm implements WormLike {
     @Override
     public Entity getEntity(int index) {
         UUID uuid = getParts().get(index);
-        return level.getEntity(uuid);
+        return entityGetter.getEntity(uuid);
     }
 
     @Override
@@ -227,7 +226,7 @@ public class Worm implements WormLike {
 
     public void tickWorm() {
         for (int i = 0; i < getParts().size(); i++) {
-            if (level.getEntity(getParts().get(i)) instanceof WormEntity wormEntity) {
+            if (entityGetter.getEntity(getParts().get(i)) instanceof WormEntity wormEntity) {
                 wormEntity.tickWormEntity(i);
             }
         }
