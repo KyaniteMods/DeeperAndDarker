@@ -67,6 +67,7 @@ public class DDPlacedFeatures {
     public static final ResourceKey<PlacedFeature> GLOOMSLATE_EMERALD = createKey("gloomslate_emerald");
     public static final ResourceKey<PlacedFeature> GLOOMSLATE_LAPIS = createKey("gloomslate_lapis");
     public static final ResourceKey<PlacedFeature> GLOOMSLATE_DIAMOND = createKey("gloomslate_diamond");
+    public static final ResourceKey<PlacedFeature> GLOOMSLATE_LEAD = createKey("gloomslate_lead");
     public static final ResourceKey<PlacedFeature> CALCITE = createKey("calcite");
 
     public static final ResourceKey<PlacedFeature> ECHO_TREE = createKey("echo_tree");
@@ -141,6 +142,7 @@ public class DDPlacedFeatures {
         PlacementUtils.register(context, GLOOMSLATE_EMERALD, features.getOrThrow(DDConfiguredFeatures.ORE_GLOOMSLATE_EMERALD), countPlacement(1, HeightRangePlacement.triangle(VerticalAnchor.aboveBottom(-16), VerticalAnchor.aboveBottom(30))));
         PlacementUtils.register(context, GLOOMSLATE_LAPIS, features.getOrThrow(DDConfiguredFeatures.ORE_GLOOMSLATE_LAPIS), countPlacement(1, HeightRangePlacement.triangle(VerticalAnchor.aboveBottom(10), VerticalAnchor.aboveBottom(25))));
         PlacementUtils.register(context, GLOOMSLATE_DIAMOND, features.getOrThrow(DDConfiguredFeatures.ORE_GLOOMSLATE_DIAMOND), countPlacement(1, HeightRangePlacement.triangle(VerticalAnchor.aboveBottom(-32), VerticalAnchor.aboveBottom(50))));
+        PlacementUtils.register(context, GLOOMSLATE_LEAD, features.getOrThrow(DDConfiguredFeatures.ORE_GLOOMSLATE_LEAD), countPlacement(12, HeightRangePlacement.uniform(VerticalAnchor.bottom(), VerticalAnchor.top())));
         PlacementUtils.register(context, CALCITE, features.getOrThrow(DDConfiguredFeatures.ORE_CALCITE), countPlacement(96, PlacementUtils.FULL_RANGE));
 
         PlacementUtils.register(context, ECHO_TREE, features.getOrThrow(DDConfiguredFeatures.TREE_ECHO), CountOnEveryLayerPlacement.of(8), BiomeFilter.biome(), BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(DDBlocks.ECHO_SAPLING.defaultBlockState(), BlockPos.ZERO)));
