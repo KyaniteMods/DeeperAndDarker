@@ -180,6 +180,7 @@ public class DDModelProvider extends FabricModelProvider {
         blockModelGenerators.family(DDBlocks.GLOOMSLATE_EMERALD_ORE);
         blockModelGenerators.family(DDBlocks.GLOOMSLATE_LAPIS_ORE);
         blockModelGenerators.family(DDBlocks.GLOOMSLATE_DIAMOND_ORE);
+        blockModelGenerators.family(DDBlocks.GLOOMSLATE_LEAD_ORE);
         blockModelGenerators.family(DDBlocks.RAW_LEAD_BLOCK);
         blockModelGenerators.family(DDBlocks.LEAD_BLOCK);
         blockModelGenerators.createCrossBlock(DDBlocks.SCULK_TENDRILS_PLANT, BlockModelGenerators.TintState.NOT_TINTED);

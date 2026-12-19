@@ -185,6 +185,7 @@ public class DDCreativeTab {
         entries.accept(DDBlocks.GLOOMSLATE_EMERALD_ORE);
         entries.accept(DDBlocks.GLOOMSLATE_LAPIS_ORE);
         entries.accept(DDBlocks.GLOOMSLATE_DIAMOND_ORE);
+        entries.accept(DDBlocks.GLOOMSLATE_LEAD_ORE);
 
         entries.accept(DDBlocks.RAW_LEAD_BLOCK);
         entries.accept(DDBlocks.LEAD_BLOCK);

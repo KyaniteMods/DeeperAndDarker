@@ -298,6 +298,7 @@ public class DDBlocks {
     public static final Block GLOOMSLATE_EMERALD_ORE = register("gloomslate_emerald_ore", new DropExperienceBlock(UniformInt.of(5, 10), BlockBehaviour.Properties.ofFullCopy(GLOOMSLATE)));
     public static final Block GLOOMSLATE_LAPIS_ORE = register("gloomslate_lapis_ore", new DropExperienceBlock(UniformInt.of(4, 8), BlockBehaviour.Properties.ofFullCopy(GLOOMSLATE)));
     public static final Block GLOOMSLATE_DIAMOND_ORE = register("gloomslate_diamond_ore", new DropExperienceBlock(UniformInt.of(5, 10), BlockBehaviour.Properties.ofFullCopy(GLOOMSLATE)));
+    public static final Block GLOOMSLATE_LEAD_ORE = register("gloomslate_lead_ore", new DropExperienceBlock(ConstantInt.of(0), BlockBehaviour.Properties.ofFullCopy(GLOOMSLATE)));
 
     public static final Block RAW_LEAD_BLOCK = register("raw_lead_block", new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.RAW_IRON_BLOCK).mapColor(MapColor.TERRACOTTA_CYAN)));
     public static final Block LEAD_BLOCK = register("lead_block", new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.TERRACOTTA_CYAN)));
