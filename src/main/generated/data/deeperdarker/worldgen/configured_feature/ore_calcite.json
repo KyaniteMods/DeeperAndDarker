@@ -9,8 +9,8 @@
           "Name": "minecraft:calcite"
         },
         "target": {
-          "block": "deeperdarker:sculk_permafrost",
-          "predicate_type": "minecraft:block_match"
+          "predicate_type": "minecraft:tag_match",
+          "tag": "deeperdarker:sculk_permafrost_replaceables"
         }
       }
     ]

@@ -121,7 +121,7 @@ public class DDConfiguredFeatures {
         RuleTest sculkStone = new TagMatchTest(DDTags.Blocks.SCULK_STONE_REPLACEABLES);
         RuleTest gloomslate = new BlockMatchTest(DDBlocks.GLOOMSLATE);
         RuleTest sculkGrime = new BlockMatchTest(DDBlocks.SCULK_GRIME);
-        RuleTest sculkPermafrost = new BlockMatchTest(DDBlocks.SCULK_PERMAFROST);
+        RuleTest sculkPermafrost = new TagMatchTest(DDTags.Blocks.SCULK_PERMAFROST_REPLACEABLES);
 
         List<OreConfiguration.TargetBlockState> infestedSculkTarget = List.of(OreConfiguration.target(sculkStone, DDBlocks.INFESTED_SCULK.defaultBlockState()));
         List<OreConfiguration.TargetBlockState> sculkJawTarget = List.of(OreConfiguration.target(sculkStone, DDBlocks.SCULK_JAW.defaultBlockState()));

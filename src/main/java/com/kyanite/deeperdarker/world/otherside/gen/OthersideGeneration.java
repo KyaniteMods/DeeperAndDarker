@@ -67,7 +67,12 @@ public class OthersideGeneration {
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(OthersideBiomes.BLOOMING_CAVERNS), SurfaceRules.state(DDBlocks.BLOOMING_SCULK_STONE.defaultBlockState())),
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(OthersideBiomes.OVERCAST_COLUMNS), SurfaceRules.state(DDBlocks.GLOOMY_SCULK.defaultBlockState())),
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(OthersideBiomes.DARKLANDS), SurfaceRules.state(DDBlocks.SCULK_TISSUE.defaultBlockState())),
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(OthersideBiomes.SCULK_SPRUCE_FOREST), SurfaceRules.state(DDBlocks.SNOWY_SCULK_PERMAFROST.defaultBlockState())),
+                SurfaceRules.ifTrue(SurfaceRules.isBiome(OthersideBiomes.SCULK_SPRUCE_FOREST), SurfaceRules.sequence(
+                        SurfaceRules.ifTrue(
+                                SurfaceRules.noiseCondition(Noises.NOODLE, -0.0125, 0.0125), SurfaceRules.state(DDBlocks.SNOWY_DARK_SCULK_PERMAFROST.defaultBlockState())
+                        ),
+                        SurfaceRules.state(DDBlocks.SNOWY_SCULK_PERMAFROST.defaultBlockState())
+                )),
                 SurfaceRules.ifTrue(SurfaceRules.not(SurfaceRules.isBiome(OthersideBiomes.ACID_FLOES)), SurfaceRules.state(Blocks.SCULK.defaultBlockState()))
         ));
         SurfaceRules.RuleSource deepslateFloor = SurfaceRules.ifTrue(SurfaceRules.verticalGradient("deepslate_floor", VerticalAnchor.bottom(), VerticalAnchor.aboveBottom(12)), SurfaceRules.sequence(
@@ -77,7 +82,14 @@ public class OthersideGeneration {
         SurfaceRules.RuleSource deepslateRoof = SurfaceRules.ifTrue(SurfaceRules.not(SurfaceRules.verticalGradient("deepslate_roof", VerticalAnchor.belowTop(12), VerticalAnchor.top())), SurfaceRules.state(Blocks.DEEPSLATE.defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y)));
         SurfaceRules.RuleSource gloomslate = SurfaceRules.ifTrue(SurfaceRules.isBiome(OthersideBiomes.OVERCAST_COLUMNS), SurfaceRules.state(DDBlocks.GLOOMSLATE.defaultBlockState()));
         SurfaceRules.RuleSource sculkBasalt = SurfaceRules.ifTrue(SurfaceRules.isBiome(OthersideBiomes.ACID_FLOES), SurfaceRules.state(DDBlocks.SCULK_BASALT.defaultBlockState()));
-        SurfaceRules.RuleSource sculkPermafrost = SurfaceRules.ifTrue(SurfaceRules.isBiome(OthersideBiomes.SCULK_SPRUCE_FOREST), SurfaceRules.state(DDBlocks.SCULK_PERMAFROST.defaultBlockState()));
+        SurfaceRules.RuleSource sculkPermafrost = SurfaceRules.ifTrue(
+                SurfaceRules.isBiome(OthersideBiomes.SCULK_SPRUCE_FOREST), SurfaceRules.sequence(
+                        SurfaceRules.ifTrue(
+                                SurfaceRules.noiseCondition(Noises.NOODLE, -0.0125, 0.0125), SurfaceRules.state(DDBlocks.DARK_SCULK_PERMAFROST.defaultBlockState())
+                        ),
+                        SurfaceRules.state(DDBlocks.SCULK_PERMAFROST.defaultBlockState())
+                )
+        );
 
         SurfaceRules.RuleSource darklandsAir = SurfaceRules.ifTrue(SurfaceRules.isBiome(OthersideBiomes.DARKLANDS), SurfaceRules.state(Blocks.AIR.defaultBlockState()));
 
