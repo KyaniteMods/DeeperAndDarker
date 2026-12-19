@@ -199,6 +199,8 @@ public class DDENLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add(DDBlocks.INFESTED_SCULK, "Infested Sculk");
         translationBuilder.add(DDBlocks.SCULK_PERMAFROST, "Sculk Permafrost");
         translationBuilder.add(DDBlocks.SNOWY_SCULK_PERMAFROST, "Snowy Sculk Permafrost");
+        translationBuilder.add(DDBlocks.DARK_SCULK_PERMAFROST, "Dark Sculk Permafrost");
+        translationBuilder.add(DDBlocks.SNOWY_DARK_SCULK_PERMAFROST, "Snowy Dark Sculk Permafrost");
         translationBuilder.add(DDBlocks.SCULK_TUBERS, "Sculk Tubers");
         translationBuilder.add(DDBlocks.ICICLE, "Icicle");
         translationBuilder.add(DDBlocks.BLOOMING_SCULK_STONE, "Blooming Sculk Stone");

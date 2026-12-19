@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "deeperdarker:block/dark_sculk_permafrost",
+    "side": "deeperdarker:block/dark_snowy_sculk_permafrost",
+    "top": "deeperdarker:block/snowy_sculk_permafrost_top"
+  }
+}

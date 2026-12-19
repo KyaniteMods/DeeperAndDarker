@@ -138,6 +138,8 @@ public class DDBlockLootTableProvider extends FabricBlockLootTableProvider {
 
         dropSelf(DDBlocks.SCULK_PERMAFROST);
         add(DDBlocks.SNOWY_SCULK_PERMAFROST, (block) -> this.createSingleItemTableWithSilkTouch(block, DDBlocks.SCULK_PERMAFROST));
+        dropSelf(DDBlocks.DARK_SCULK_PERMAFROST);
+        add(DDBlocks.SNOWY_DARK_SCULK_PERMAFROST, (block) -> this.createSingleItemTableWithSilkTouch(block, DDBlocks.DARK_SCULK_PERMAFROST));
         dropOther(DDBlocks.SCULK_TUBERS, DDItems.SCULK_TUBER);
         dropWhenSilkTouch(DDBlocks.ICICLE);
 

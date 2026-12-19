@@ -56,6 +56,8 @@ public class DDTags {
                 Registries.BLOCK, DeeperDarker.id("ice_replaceable"));
         public static final TagKey<Block> ICE_BASE = TagKey.create(
                 Registries.BLOCK, DeeperDarker.id("ice_base"));
+        public static final TagKey<Block> SCULK_PERMAFROST_REPLACEABLES = TagKey.create(
+                Registries.BLOCK, DeeperDarker.id("sculk_permafrost_replaceables"));
 
         public static final TagKey<Block> DARK_FOUNTAIN_BEAM_PASSTHROUGH = TagKey.create(
                 Registries.BLOCK, DeeperDarker.id("dark_fountain_beam_passthrough"));
