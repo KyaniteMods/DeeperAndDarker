@@ -95,6 +95,7 @@ public class DDConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_GLOOMSLATE_EMERALD = createKey("ore_gloomslate_emerald");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_GLOOMSLATE_LAPIS = createKey("ore_gloomslate_lapis");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_GLOOMSLATE_DIAMOND = createKey("ore_gloomslate_diamond");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_GLOOMSLATE_LEAD = createKey("ore_gloomslate_lead");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_CALCITE = createKey("ore_calcite");
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> TREE_ECHO = createKey("tree_echo");
@@ -199,6 +200,7 @@ public class DDConfiguredFeatures {
         FeatureUtils.register(context, ORE_GLOOMSLATE_EMERALD, Feature.ORE, new OreConfiguration(emeraldTarget, 3, 0.6f));
         FeatureUtils.register(context, ORE_GLOOMSLATE_LAPIS, Feature.ORE, new OreConfiguration(lapisTarget, 10, 0.7f));
         FeatureUtils.register(context, ORE_GLOOMSLATE_DIAMOND, Feature.ORE, new OreConfiguration(diamondTarget, 7, 0.6f));
+        FeatureUtils.register(context, ORE_GLOOMSLATE_LEAD, Feature.ORE, new OreConfiguration(leadTarget, 13, 0.5f));
 
         FeatureUtils.register(context, ORE_CALCITE, Feature.ORE, new OreConfiguration(calciteTarget, 32));
 
