@@ -22,6 +22,7 @@ public class DDBlockEntities {
     public static final BlockEntityType<DDCampfireBlockEntity> CAMPFIRE;
     public static final BlockEntityType<DeadMansChestBlockEntity> DEAD_MANS_CHEST;
     public static final BlockEntityType<SculkAltarBlockEntity> SCULK_ALTAR;
+    public static final BlockEntityType<CapeRackBlockEntity> CAPE_RACK;
 
     static {
         HANGING_SIGN = create("hanging_sign", BlockEntityType.Builder.of(
@@ -73,6 +74,10 @@ public class DDBlockEntities {
         SCULK_ALTAR = create("sculk_altar", BlockEntityType.Builder.of(
                 SculkAltarBlockEntity::new,
                 DDBlocks.SCULK_ALTAR
+        ));
+        CAPE_RACK = create("cape_rack", BlockEntityType.Builder.of(
+                CapeRackBlockEntity::new,
+                DDBlocks.CAPE_RACK
         ));
     }
 

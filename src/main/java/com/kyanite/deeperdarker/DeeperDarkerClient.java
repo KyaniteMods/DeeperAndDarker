@@ -34,6 +34,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.BoatModel;
 import net.minecraft.client.model.ChestBoatModel;
 import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.particle.DripParticle;
 import net.minecraft.client.particle.FlameParticle;
 import net.minecraft.client.particle.SoulParticle;
@@ -132,6 +135,7 @@ public class DeeperDarkerClient implements ClientModInitializer {
         BlockEntityRenderers.register(DDBlockEntities.CAMPFIRE, CampfireRenderer::new);
         BlockEntityRenderers.register(DDBlockEntities.DEAD_MANS_CHEST, ChestRenderer::new);
         BlockEntityRenderers.register(DDBlockEntities.SCULK_ALTAR, SculkAltarBlockRenderer::new);
+        BlockEntityRenderers.register(DDBlockEntities.CAPE_RACK, CapeRackRenderer::new);
         BuiltinItemRendererRegistry.INSTANCE.register(DDBlocks.DEAD_MANS_CHEST, (stack, mode, matrices, vertexConsumers, light, overlay) -> {
             Minecraft.getInstance().getBlockEntityRenderDispatcher().renderItem(RENDER_DEAD_MANS_CHEST, matrices, vertexConsumers, light, overlay);
         });
@@ -192,6 +196,8 @@ public class DeeperDarkerClient implements ClientModInitializer {
         EntityModelLayerRegistry.registerModelLayer(DDModelLayers.DEAD_MANS_CHEST, ChestRenderer::createSingleBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(DDModelLayers.DOUBLE_DEAD_MANS_CHEST_LEFT, ChestRenderer::createDoubleBodyLeftLayer);
         EntityModelLayerRegistry.registerModelLayer(DDModelLayers.DOUBLE_DEAD_MANS_CHEST_RIGHT, ChestRenderer::createDoubleBodyRightLayer);
+        EntityModelLayerRegistry.registerModelLayer(DDModelLayers.CAPE_RACK, CapeRackRenderer::createModel);
+        EntityModelLayerRegistry.registerModelLayer(DDModelLayers.CAPE_RACK_PLAYER, () -> LayerDefinition.create(PlayerModel.createMesh(CubeDeformation.NONE, false), 64, 64));
 
         EntityRendererRegistry.register(DDEntities.BOAT, (ctx) -> new DDBoatRenderer<>(ctx, false));
         EntityRendererRegistry.register(DDEntities.CHEST_BOAT, (ctx) -> new DDBoatRenderer<>(ctx, true));

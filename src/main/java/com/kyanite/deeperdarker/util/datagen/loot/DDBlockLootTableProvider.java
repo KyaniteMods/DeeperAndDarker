@@ -273,6 +273,7 @@ public class DDBlockLootTableProvider extends FabricBlockLootTableProvider {
 
         dropSelf(DDBlocks.DEAD_MANS_CHEST);
         dropSelf(DDBlocks.SCULK_ALTAR);
+        dropSelf(DDBlocks.CAPE_RACK);
     }
 
     public LootTable.Builder createDoublePlantWithoutSeedDrops(Block largePlant, Block plant) {

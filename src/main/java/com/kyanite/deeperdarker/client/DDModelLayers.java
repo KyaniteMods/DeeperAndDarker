@@ -44,6 +44,8 @@ public class DDModelLayers {
     public static ModelLayerLocation DEAD_MANS_CHEST;
     public static ModelLayerLocation DOUBLE_DEAD_MANS_CHEST_LEFT;
     public static ModelLayerLocation DOUBLE_DEAD_MANS_CHEST_RIGHT;
+    public static ModelLayerLocation CAPE_RACK;
+    public static ModelLayerLocation CAPE_RACK_PLAYER;
 
     private static ModelLayerLocation registerMain(String id) {
         return register(id, "main");
@@ -104,5 +106,7 @@ public class DDModelLayers {
         DEAD_MANS_CHEST = registerMain("dead_mans_chest");
         DOUBLE_DEAD_MANS_CHEST_LEFT = registerMain("double_dead_mans_chest_left");
         DOUBLE_DEAD_MANS_CHEST_RIGHT = registerMain("double_dead_mans_chest_right");
+        CAPE_RACK = registerMain("cape_rack");
+        CAPE_RACK_PLAYER = registerMain("cape_rack_player");
     }
 }
