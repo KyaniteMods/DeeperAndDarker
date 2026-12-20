@@ -319,6 +319,8 @@ public class DDModelProvider extends FabricModelProvider {
         blockModelGenerators.createNonTemplateModelBlock(DDBlocks.SCULK_ALTAR);
         blockModelGenerators.delegateItemModel(DDBlocks.SCULK_ALTAR, ModelLocationUtils.getModelLocation(DDBlocks.SCULK_ALTAR));
 
+        blockModelGenerators.blockEntityModels(ModelLocationUtils.getModelLocation(DDBlocks.CAPE_RACK), Blocks.RED_WOOL).createWithoutBlockItem(DDBlocks.CAPE_RACK);
+
         blockModelGenerators.blockStateOutput.accept(MultiVariantGenerator.multiVariant(DDCreateCompat.Blocks.WARDEN_BACKTANK, Variant.variant().with(VariantProperties.MODEL, ModelLocationUtils.getModelLocation(DDCreateCompat.Blocks.WARDEN_BACKTANK).withSuffix("/block"))).with(BlockModelGenerators.createHorizontalFacingDispatch()));
     }
 
