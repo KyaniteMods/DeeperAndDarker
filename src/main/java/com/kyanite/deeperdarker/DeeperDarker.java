@@ -20,6 +20,7 @@ import dev.kyanitemods.kyaniteportals.content.Portal;
 import dev.kyanitemods.kyaniteportals.content.registry.PortalTriggers;
 import dev.kyanitemods.kyaniteportals.content.triggers.TriggerResult;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.registry.DynamicRegistries;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -31,7 +32,6 @@ import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ArmorItem;
@@ -204,6 +204,8 @@ public class DeeperDarker implements ModInitializer {
 				}
 			}
 		});
+
+		DynamicRegistries.registerSynced(CapeRackType.RESOURCE_KEY, CapeRackType.DIRECT_CODEC);
 
 		Messages.registerPayloadTypes();
 		Messages.registerReceivers();

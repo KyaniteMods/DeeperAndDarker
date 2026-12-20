@@ -1,5 +1,6 @@
 package com.kyanite.deeperdarker.util.datagen;
 
+import com.kyanite.deeperdarker.content.CapeRackType;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricDynamicRegistryProvider;
 import net.minecraft.core.HolderLookup;
@@ -15,6 +16,7 @@ public class DDRegistryProvider extends FabricDynamicRegistryProvider {
     @Override
     protected void configure(HolderLookup.Provider registries, Entries entries) {
         entries.addAll((HolderLookup.RegistryLookup<?>) entries.getLookup(Registries.BIOME));
+        entries.addAll((HolderLookup.RegistryLookup<?>) entries.getLookup(CapeRackType.RESOURCE_KEY));
         entries.addAll((HolderLookup.RegistryLookup<?>) entries.configuredCarvers());
         entries.addAll((HolderLookup.RegistryLookup<?>) entries.getLookup(Registries.CONFIGURED_FEATURE));
         entries.addAll((HolderLookup.RegistryLookup<?>) entries.getLookup(Registries.DAMAGE_TYPE));

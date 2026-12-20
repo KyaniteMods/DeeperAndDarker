@@ -1,8 +1,6 @@
 package com.kyanite.deeperdarker.util;
 
-import com.kyanite.deeperdarker.content.AncientPaintings;
-import com.kyanite.deeperdarker.content.DDDamageTypes;
-import com.kyanite.deeperdarker.content.DDEnchantments;
+import com.kyanite.deeperdarker.content.*;
 import com.kyanite.deeperdarker.util.datagen.*;
 import com.kyanite.deeperdarker.util.datagen.loot.DDBlockLootTableProvider;
 import com.kyanite.deeperdarker.util.datagen.loot.DDChestLootTableProvider;
@@ -47,6 +45,7 @@ public class DeeperDarkerDatagen implements DataGeneratorEntrypoint {
     @Override
     public void buildRegistry(RegistrySetBuilder registryBuilder) {
         registryBuilder.add(Registries.BIOME, OthersideBiomes::bootstrap)
+                .add(CapeRackType.RESOURCE_KEY, CapeRackTypes::bootstrap)
                 .add(Registries.CONFIGURED_CARVER, DDCarvers::bootstrap)
                 .add(Registries.CONFIGURED_FEATURE, DDConfiguredFeatures::bootstrap)
                 .add(Registries.DAMAGE_TYPE, DDDamageTypes::bootstrap)

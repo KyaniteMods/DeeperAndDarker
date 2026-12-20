@@ -1,8 +1,11 @@
 package com.kyanite.deeperdarker.content.entities.blocks;
 
 import com.kyanite.deeperdarker.DeeperDarker;
+import com.kyanite.deeperdarker.content.CapeRackType;
 import com.kyanite.deeperdarker.content.DDBlockEntities;
+import com.kyanite.deeperdarker.content.items.components.DDDataComponents;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
@@ -17,8 +20,11 @@ import org.jetbrains.annotations.Nullable;
 
 public class CapeRackBlockEntity extends BlockEntity {
     private static final String TAG_PROFILE = "profile";
+    private static final String TAG_TYPE = "type";
     @Nullable
     private ResolvableProfile owner;
+    @Nullable
+    private Holder<CapeRackType> type;
 
     public CapeRackBlockEntity(BlockPos blockPos, BlockState blockState) {
         super(DDBlockEntities.CAPE_RACK, blockPos, blockState);
@@ -30,6 +36,9 @@ public class CapeRackBlockEntity extends BlockEntity {
         if (owner != null) {
             compoundTag.put(TAG_PROFILE, ResolvableProfile.CODEC.encodeStart(NbtOps.INSTANCE, owner).getOrThrow());
         }
+        if (type != null) {
+            compoundTag.put(TAG_TYPE, CapeRackType.CODEC.encodeStart(NbtOps.INSTANCE, type).getOrThrow());
+        }
     }
 
     @Override
@@ -40,11 +49,20 @@ public class CapeRackBlockEntity extends BlockEntity {
                     .resultOrPartial(string -> DeeperDarker.LOGGER.error("Failed to load profile from cape rack: {}", string))
                     .ifPresent(this::setOwner);
         }
+        if (compoundTag.contains(TAG_TYPE)) {
+            CapeRackType.CODEC.parse(provider.createSerializationContext(NbtOps.INSTANCE), compoundTag.get(TAG_TYPE))
+                    .resultOrPartial(string -> DeeperDarker.LOGGER.error("Failed to load type from cape rack: {}", string))
+                    .ifPresent(this::setType);
+        }
     }
 
     @Nullable
     public ResolvableProfile getOwnerProfile() {
         return owner;
+    }
+
+    public @Nullable Holder<CapeRackType> getRackType() {
+        return type;
     }
 
     public ClientboundBlockEntityDataPacket getUpdatePacket() {
@@ -63,6 +81,10 @@ public class CapeRackBlockEntity extends BlockEntity {
         this.updateOwnerProfile();
     }
 
+    public void setType(Holder<CapeRackType> type) {
+        this.type = type;
+    }
+
     private void updateOwnerProfile() {
         if (owner == null || owner.isResolved()) {
             setChanged();
@@ -78,17 +100,20 @@ public class CapeRackBlockEntity extends BlockEntity {
     protected void applyImplicitComponents(BlockEntity.DataComponentInput dataComponentInput) {
         super.applyImplicitComponents(dataComponentInput);
         this.setOwner(dataComponentInput.get(DataComponents.PROFILE));
+        this.setType(dataComponentInput.get(DDDataComponents.CAPE_RACK_TYPE));
     }
 
     @Override
     protected void collectImplicitComponents(DataComponentMap.Builder builder) {
         super.collectImplicitComponents(builder);
         builder.set(DataComponents.PROFILE, owner);
+        builder.set(DDDataComponents.CAPE_RACK_TYPE, type);
     }
 
     @Override
     public void removeComponentsFromTag(CompoundTag compoundTag) {
         super.removeComponentsFromTag(compoundTag);
         compoundTag.remove(TAG_PROFILE);
+        compoundTag.remove(TAG_TYPE);
     }
 }
