@@ -21,6 +21,7 @@ import dev.kyanitemods.kyaniteportals.content.Portal;
 import dev.kyanitemods.kyaniteportals.content.registry.PortalTriggers;
 import dev.kyanitemods.kyaniteportals.content.triggers.TriggerResult;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.registry.DynamicRegistries;
 import net.fabricmc.fabric.api.loot.v2.LootTableEvents;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.BlockPos;
@@ -211,6 +212,8 @@ public class DeeperDarker implements ModInitializer {
 				}
 			}
 		});
+
+		DynamicRegistries.registerSynced(CapeRackType.RESOURCE_KEY, CapeRackType.DIRECT_CODEC);
 
 		Messages.registerReceivers();
 	}

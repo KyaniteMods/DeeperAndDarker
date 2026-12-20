@@ -2,6 +2,7 @@ package com.kyanite.deeperdarker.client.render;
 
 import com.kyanite.deeperdarker.DeeperDarker;
 import com.kyanite.deeperdarker.client.DDModelLayers;
+import com.kyanite.deeperdarker.content.CapeRackType;
 import com.kyanite.deeperdarker.content.blocks.CapeRackBlock;
 import com.kyanite.deeperdarker.content.entities.blocks.CapeRackBlockEntity;
 import com.mojang.authlib.GameProfile;
@@ -21,6 +22,8 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.SkinManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import org.jetbrains.annotations.Nullable;
@@ -54,19 +57,24 @@ public class CapeRackRenderer implements BlockEntityRenderer<CapeRackBlockEntity
 
     @Override
     public void render(CapeRackBlockEntity blockEntity, float partialTicks, PoseStack poseStack, MultiBufferSource multiBufferSource, int light, int overlay) {
-        RenderType renderType = getRenderType(blockEntity.getOwnerProfile());
+        RenderType capeRenderType = getCapeRenderType(blockEntity.getOwnerProfile());
         Direction direction = blockEntity.getBlockState().getValue(CapeRackBlock.FACING);
 
         long gameTime = blockEntity.getLevel() != null ? blockEntity.getLevel().getGameTime() : 0L;
 
-        poseStack.pushPose();
-        poseStack.translate(0.5f, 0.0f, 0.5f);
-        poseStack.mulPose(Axis.YN.rotationDegrees(direction.getOpposite().toYRot()));
-        poseStack.translate(-0.5f, 0.0f, -0.5f);
-        poseStack.translate(0.5f, 1.5f, 0.5f);
-        poseStack.scale(-1.0f, -1.0f, 0.999f);
-        rack.render(poseStack, multiBufferSource.getBuffer(RenderType.entityTranslucent(DEFAULT_RACK_TEXTURE)), light, overlay);
-        poseStack.popPose();
+        if (blockEntity.hasLevel()) {
+            HolderLookup.RegistryLookup<CapeRackType> lookup = blockEntity.getLevel().registryAccess().lookupOrThrow(CapeRackType.RESOURCE_KEY);
+            RenderType rackRenderType = getRackRenderType(blockEntity.getRackType(lookup));
+
+            poseStack.pushPose();
+            poseStack.translate(0.5f, 0.0f, 0.5f);
+            poseStack.mulPose(Axis.YN.rotationDegrees(direction.getOpposite().toYRot()));
+            poseStack.translate(-0.5f, 0.0f, -0.5f);
+            poseStack.translate(0.5f, 1.5f, 0.5f);
+            poseStack.scale(-1.0f, -1.0f, 0.999f);
+            rack.render(poseStack, multiBufferSource.getBuffer(rackRenderType), light, overlay);
+            poseStack.popPose();
+        }
 
         poseStack.pushPose();
         poseStack.translate(0.5f, 0.0f, 0.5f);
@@ -74,7 +82,7 @@ public class CapeRackRenderer implements BlockEntityRenderer<CapeRackBlockEntity
         poseStack.translate(-0.5f, 0.0f, -0.5f);
         poseStack.translate(0.5f, 0.0f, 13.0f / 16.0f);
         poseStack.scale(-1.0f, -1.0f, 1.0f);
-        VertexConsumer vertexConsumer = multiBufferSource.getBuffer(renderType);
+        VertexConsumer vertexConsumer = multiBufferSource.getBuffer(capeRenderType);
         float state = getRotationState(blockEntity.getBlockPos(), partialTicks, gameTime);
         cape.xRot = (-0.0125f + 0.01f * Mth.cos(Mth.PI * 2.0f * state)) * Mth.PI;
         cape.y = -15.0f;
@@ -86,7 +94,7 @@ public class CapeRackRenderer implements BlockEntityRenderer<CapeRackBlockEntity
         return ((float)Math.floorMod(pos.getX() * 7 + pos.getY() * 9 + pos.getZ() * 13 + gameTime, 100L) + partialTicks) / 100.0f;
     }
 
-    public static RenderType getRenderType(@Nullable GameProfile gameProfile) {
+    public static RenderType getCapeRenderType(@Nullable GameProfile gameProfile) {
         if (gameProfile != null) {
             SkinManager skinManager = Minecraft.getInstance().getSkinManager();
             Map<MinecraftProfileTexture.Type, MinecraftProfileTexture> map = skinManager.getInsecureSkinInformation(gameProfile);
@@ -95,5 +103,12 @@ public class CapeRackRenderer implements BlockEntityRenderer<CapeRackBlockEntity
             }
         }
         return RenderType.entityCutoutNoCullZOffset(DEFAULT_CAPE_TEXTURE);
+    }
+
+    public static RenderType getRackRenderType(@Nullable Holder<CapeRackType> type) {
+        if (type == null) {
+            return RenderType.entityTranslucent(DEFAULT_RACK_TEXTURE);
+        }
+        return RenderType.entityTranslucent(type.value().texture().withPrefix("textures/").withSuffix(".png"));
     }
 }
