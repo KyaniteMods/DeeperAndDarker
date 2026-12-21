@@ -11,7 +11,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:air"
+          "name": "deeperdarker:cape_rack"
         }
       ],
       "rolls": 1.0

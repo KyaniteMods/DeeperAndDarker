@@ -62,8 +62,8 @@ public class CapeRackRenderer implements BlockEntityRenderer<CapeRackBlockEntity
 
         long gameTime = blockEntity.getLevel() != null ? blockEntity.getLevel().getGameTime() : 0L;
 
-        if (blockEntity.hasLevel()) {
-            HolderLookup.RegistryLookup<CapeRackType> lookup = blockEntity.getLevel().registryAccess().lookupOrThrow(CapeRackType.RESOURCE_KEY);
+        if (Minecraft.getInstance().level != null) {
+            HolderLookup.RegistryLookup<CapeRackType> lookup = Minecraft.getInstance().level.registryAccess().lookupOrThrow(CapeRackType.RESOURCE_KEY);
             RenderType rackRenderType = getRackRenderType(blockEntity.getRackType(lookup));
 
             poseStack.pushPose();

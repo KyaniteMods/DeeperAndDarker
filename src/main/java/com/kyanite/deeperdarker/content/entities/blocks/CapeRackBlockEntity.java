@@ -80,7 +80,7 @@ public class CapeRackBlockEntity extends BlockEntity {
         updateOwnerProfile();
     }
 
-    public void setType(ResourceKey<CapeRackType> type) {
+    public void setType(@Nullable ResourceKey<CapeRackType> type) {
         this.type = type;
     }
 

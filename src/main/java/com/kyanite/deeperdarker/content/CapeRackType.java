@@ -22,22 +22,30 @@ public record CapeRackType(ResourceLocation texture, Optional<Component> descrip
     ).apply(instance, CapeRackType::new));
     public static final Codec<Holder<CapeRackType>> CODEC = RegistryFileCodec.create(RESOURCE_KEY, DIRECT_CODEC);
 
-    private static ResourceLocation texture(ResourceLocation id) {
+    public static ResourceLocation texture(ResourceLocation id) {
         return id.withPrefix("entity/cape_rack/");
     }
 
-    private static Component description(ResourceLocation id) {
+    public static String description(ResourceLocation id) {
         StringBuilder stringBuilder = new StringBuilder();
         stringBuilder.append(RESOURCE_KEY.location().getNamespace()).append('.').append(RESOURCE_KEY.location().getPath()).append('.');
         if (!id.getNamespace().equals(ResourceLocation.DEFAULT_NAMESPACE)) {
             stringBuilder.append(id.getNamespace()).append('.');
         }
         stringBuilder.append(id.getPath());
-        return Component.translatable(stringBuilder.toString());
+        return stringBuilder.toString();
+    }
+
+    public static ResourceLocation texture(ResourceKey<CapeRackType> key) {
+        return texture(key.location());
+    }
+
+    public static String description(ResourceKey<CapeRackType> key) {
+        return description(key.location());
     }
 
     public static CapeRackType of(ResourceLocation id) {
-        return new CapeRackType(texture(id), Optional.of(description(id)));
+        return new CapeRackType(texture(id), Optional.of(Component.translatable(description(id))));
     }
 
     public static CapeRackType of(ResourceKey<CapeRackType> key) {

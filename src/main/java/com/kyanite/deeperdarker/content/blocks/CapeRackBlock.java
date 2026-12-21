@@ -3,8 +3,11 @@ package com.kyanite.deeperdarker.content.blocks;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Maps;
 import com.kyanite.deeperdarker.content.entities.blocks.CapeRackBlockEntity;
+import com.kyanite.deeperdarker.content.items.CapeRackItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -73,5 +76,15 @@ public class CapeRackBlock extends BaseEntityBlock {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING);
+    }
+
+    @Override
+    public void setPlacedBy(Level level, BlockPos blockPos, BlockState blockState, @Nullable LivingEntity livingEntity, ItemStack itemStack) {
+        super.setPlacedBy(level, blockPos, blockState, livingEntity, itemStack);
+        BlockEntity blockEntity = level.getBlockEntity(blockPos);
+        if (blockEntity instanceof CapeRackBlockEntity capeRack) {
+            capeRack.setOwner(CapeRackItem.getProfile(itemStack).orElse(null));
+            capeRack.setType(CapeRackItem.getType(itemStack).orElse(null));
+        }
     }
 }

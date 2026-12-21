@@ -1,9 +1,11 @@
 package com.kyanite.deeperdarker.util;
 
 import com.kyanite.deeperdarker.DeeperDarker;
+import com.kyanite.deeperdarker.content.CapeRackType;
 import com.kyanite.deeperdarker.compat.create.DDCreateCompat;
 import com.kyanite.deeperdarker.content.DDBlocks;
 import com.kyanite.deeperdarker.content.DDItems;
+import com.kyanite.deeperdarker.content.items.CapeRackItem;
 import com.simibubi.create.content.equipment.armor.BacktankUtil;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.fabricmc.loader.api.FabricLoader;
@@ -13,7 +15,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.decoration.Painting;
 import net.minecraft.world.entity.decoration.PaintingVariant;
 import net.minecraft.world.item.CreativeModeTab;
@@ -380,6 +381,11 @@ public class DDCreativeTab {
             entries.accept(DDCreateCompat.Items.WARDEN_DIVING_HELMET);
             entries.accept(DDCreateCompat.Items.WARDEN_DIVING_BOOTS);
         }
+        displayContext.holders().lookupOrThrow(CapeRackType.RESOURCE_KEY).listElements().forEach(holder -> {
+            ItemStack stack = new ItemStack(DDItems.CAPE_RACK);
+            CapeRackItem.setType(stack, holder.key());
+            entries.accept(stack);
+        });
     }));
 
     private static void generatePotions(CreativeModeTab.ItemDisplayParameters displayParameters, CreativeModeTab.Output output, Item item) {
