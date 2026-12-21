@@ -258,6 +258,11 @@ public class DDENLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add(DDBlocks.SCULK_ALTAR, "Sculk Altar");
         translationBuilder.add(DDBlocks.CAPE_RACK, "Cape Rack");
         translationBuilder.add(CapeRackType.description(CapeRackTypes.SCULK), "Sculk");
+        translationBuilder.add(CapeRackType.description(CapeRackTypes.FIZZ), "Fizz");
+        translationBuilder.add(CapeRackType.description(CapeRackTypes.BLOOMING_GOLEM), "Blooming Golem");
+        translationBuilder.add(CapeRackType.description(CapeRackTypes.OVERCAST_VESSEL), "Overcast Vessel");
+        translationBuilder.add(CapeRackType.description(CapeRackTypes.OVERSEER), "Overseer");
+        translationBuilder.add(CapeRackType.description(CapeRackTypes.SCULK_MILLIPEDE), "Sculk Millipede");
 
         translationBuilder.add(DDItems.RESONARIUM, "Resonarium");
         translationBuilder.add(DDItems.RESONARIUM_HELMET, "Resonarium Helmet");

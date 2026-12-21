@@ -96,10 +96,9 @@ public class SculkMillipede extends Floater implements RangedAttackMob {
     }
 
     @Override
-    protected void dropCustomDeathLoot(DamageSource damageSource, int i, boolean bl) {
-        super.dropCustomDeathLoot(damageSource, i, bl);
+    protected void dropFromLootTable(DamageSource damageSource, boolean bl) {
         if (isLastRemaining()) {
-            spawnAtLocation(DDItems.PURITY_SOUL);
+            super.dropFromLootTable(damageSource, bl);
         }
     }
 

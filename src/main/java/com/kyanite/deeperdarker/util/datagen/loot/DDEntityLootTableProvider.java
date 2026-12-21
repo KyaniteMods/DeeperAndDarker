@@ -1,8 +1,10 @@
 package com.kyanite.deeperdarker.util.datagen.loot;
 
 import com.kyanite.deeperdarker.DeeperDarker;
+import com.kyanite.deeperdarker.content.CapeRackTypes;
 import com.kyanite.deeperdarker.content.DDEntities;
 import com.kyanite.deeperdarker.content.DDItems;
+import com.kyanite.deeperdarker.content.items.CapeRackItem;
 import com.kyanite.deeperdarker.util.DDTags;
 import com.kyanite.deeperdarker.util.SetPaintingVariantFunction;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
@@ -20,6 +22,7 @@ import net.minecraft.world.level.storage.loot.entries.EmptyLootItem;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.LootingEnchantFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.world.level.storage.loot.functions.SetNbtFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceWithLootingCondition;
@@ -44,6 +47,7 @@ public class DDEntityLootTableProvider extends SimpleFabricLootTableProvider {
     public static final ResourceLocation OVERCAST_VESSEL = DeeperDarker.id("entities/overcast_vessel");
     public static final ResourceLocation ACID_SPRITE = DeeperDarker.id("entities/acid_sprite");
     public static final ResourceLocation OVERSEER = DeeperDarker.id("entities/overseer");
+    public static final ResourceLocation SCULK_MILLIPEDE = DeeperDarker.id("entities/sculk_millipede");
 
     public DDEntityLootTableProvider(FabricDataOutput output) {
         super(output, LootContextParamSets.ENTITY);
@@ -92,7 +96,13 @@ public class DDEntityLootTableProvider extends SimpleFabricLootTableProvider {
                         .add(LootItem.lootTableItem(DDItems.KEYBRAND))
                 )
                 .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
-                        .add(LootItem.lootTableItem(DDItems.PATIENCE_SOUL))));
+                        .add(LootItem.lootTableItem(DDItems.PATIENCE_SOUL)))
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+                        .add(EmptyLootItem.emptyItem().setWeight(5))
+                        .add(LootItem.lootTableItem(DDItems.CAPE_RACK)
+                                .apply(SetNbtFunction.setTag(CapeRackItem.of(CapeRackTypes.BLOOMING_GOLEM).getTag())))
+                )
+        );
 
         biConsumer.accept(OVERCAST_VESSEL, LootTable.lootTable()
                 .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
@@ -102,6 +112,11 @@ public class DDEntityLootTableProvider extends SimpleFabricLootTableProvider {
                         .add(EmptyLootItem.emptyItem().setWeight(2))
                         .add(LootItem.lootTableItem(Items.PAINTING)
                                 .apply(SetPaintingVariantFunction.withTag(DDTags.Paintings.ANCIENT)))
+                )
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+                        .add(EmptyLootItem.emptyItem().setWeight(5))
+                        .add(LootItem.lootTableItem(DDItems.CAPE_RACK)
+                                .apply(SetNbtFunction.setTag(CapeRackItem.of(CapeRackTypes.OVERCAST_VESSEL).getTag())))
                 )
         );
         biConsumer.accept(POTTY, LootTable.lootTable());
@@ -116,6 +131,22 @@ public class DDEntityLootTableProvider extends SimpleFabricLootTableProvider {
         biConsumer.accept(OVERSEER, LootTable.lootTable()
                 .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
                         .add(LootItem.lootTableItem(DDItems.CORRUPTION_SOUL))
+                )
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+                        .add(EmptyLootItem.emptyItem().setWeight(5))
+                        .add(LootItem.lootTableItem(DDItems.CAPE_RACK)
+                                .apply(SetNbtFunction.setTag(CapeRackItem.of(CapeRackTypes.OVERSEER).getTag())))
+                )
+        );
+
+        biConsumer.accept(SCULK_MILLIPEDE, LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+                        .add(LootItem.lootTableItem(DDItems.PURITY_SOUL))
+                )
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+                        .add(EmptyLootItem.emptyItem().setWeight(5))
+                        .add(LootItem.lootTableItem(DDItems.CAPE_RACK)
+                                .apply(SetNbtFunction.setTag(CapeRackItem.of(CapeRackTypes.SCULK_MILLIPEDE).getTag())))
                 )
         );
     }

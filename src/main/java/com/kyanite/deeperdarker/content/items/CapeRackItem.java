@@ -1,8 +1,8 @@
 package com.kyanite.deeperdarker.content.items;
 
 import com.kyanite.deeperdarker.content.CapeRackType;
+import com.kyanite.deeperdarker.content.DDItems;
 import com.mojang.authlib.GameProfile;
-import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -91,5 +91,11 @@ public class CapeRackItem extends BlockItem {
             GameProfile profile = new GameProfile(null, compoundTag.getString(TAG_PROFILE));
             SkullBlockEntity.updateGameprofile(profile, result -> compoundTag.put(TAG_PROFILE, NbtUtils.writeGameProfile(new CompoundTag(), result)));
         }
+    }
+
+    public static ItemStack of(ResourceKey<CapeRackType> type) {
+        ItemStack stack = new ItemStack(DDItems.CAPE_RACK);
+        setType(stack, type);
+        return stack;
     }
 }
