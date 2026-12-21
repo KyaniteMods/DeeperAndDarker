@@ -1,9 +1,11 @@
 package com.kyanite.deeperdarker.util;
 
 import com.kyanite.deeperdarker.DeeperDarker;
+import com.kyanite.deeperdarker.content.CapeRackType;
 import com.kyanite.deeperdarker.content.DDBlockItems;
 import com.kyanite.deeperdarker.content.DDBlocks;
 import com.kyanite.deeperdarker.content.DDItems;
+import com.kyanite.deeperdarker.content.items.components.DDDataComponents;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.Holder;
@@ -376,6 +378,11 @@ public class DDCreativeTab {
         generatePotions(displayContext, entries, Items.POTION);
         generatePotions(displayContext, entries, Items.SPLASH_POTION);
         generatePotions(displayContext, entries, Items.LINGERING_POTION);
+        displayContext.holders().lookupOrThrow(CapeRackType.RESOURCE_KEY).listElements().forEach(holder -> {
+            ItemStack itemStack = new ItemStack(DDBlockItems.CAPE_RACK);
+            itemStack.set(DDDataComponents.CAPE_RACK_TYPE, holder);
+            entries.accept(itemStack);
+        });
     }));
 
     private static void generatePotions(CreativeModeTab.ItemDisplayParameters displayParameters, CreativeModeTab.Output output, Item item) {

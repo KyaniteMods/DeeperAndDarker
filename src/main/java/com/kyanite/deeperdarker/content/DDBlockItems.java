@@ -34,6 +34,8 @@ public class DDBlockItems {
     public static final Item ICE_LILY = DDItems.register("ice_lily", new IceLilyItem(DDBlocks.ICE_LILY, new Item.Properties()));
     public static final Item LILY_FLOWER = DDItems.register("lily_flower", new LilyFlowerItem(DDBlocks.LILY_FLOWER, new Item.Properties()));
 
+    public static final Item CAPE_RACK = DDItems.register("cape_rack", new CapeRackItem(DDBlocks.CAPE_RACK, new Item.Properties()));
+
     public static void init() {
         DeeperDarker.LOGGER.debug("Registering block items");
         CompostingChanceRegistry.INSTANCE.add(DDBlocks.ECHO_SAPLING.asItem(), 0.3f);

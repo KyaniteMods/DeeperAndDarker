@@ -275,6 +275,7 @@
   "death.attack.deeperdarker.overseer_crystal": "%s was hit by a crystal",
   "death.attack.deeperdarker.overseer_crystal.player": "%1$s was hit by a crystal from %2$s",
   "death.attack.deeperdarker.ring": "%s was given a deadly case of tinnitus by %s",
+  "deeperdarker.cape_rack_type.deeperdarker.sculk": "Sculk",
   "deeperdarker.container.dead_mans_chest": "Dead Man's Chest",
   "deeperdarker.container.double_dead_mans_chest": "Large Dead Man's Chest",
   "deeperdarker.discord": "Discord",

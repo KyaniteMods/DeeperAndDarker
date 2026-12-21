@@ -9,6 +9,7 @@ import com.kyanite.deeperdarker.content.blocks.CrystallizedAmberBlock;
 import com.kyanite.deeperdarker.content.blocks.CrystallizedAmberContentType;
 import com.kyanite.deeperdarker.content.blocks.CrystallizedAmberEntity;
 import com.kyanite.deeperdarker.content.blocks.CrystallizedAmberItemStack;
+import com.kyanite.deeperdarker.content.entities.blocks.CapeRackBlockEntity;
 import com.kyanite.deeperdarker.content.entities.blocks.CrystallizedAmberBlockEntity;
 import com.kyanite.deeperdarker.content.entities.blocks.DeadMansChestBlockEntity;
 import com.kyanite.deeperdarker.content.items.SculkTransmitterItem;
@@ -49,6 +50,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.Material;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
@@ -71,6 +73,7 @@ public class DeeperDarkerClient implements ClientModInitializer {
     public static final DeadMansChestBlockEntity RENDER_DEAD_MANS_CHEST = new DeadMansChestBlockEntity(BlockPos.ZERO, DDBlocks.DEAD_MANS_CHEST.defaultBlockState());
     public static final CrystallizedAmberBlockEntity RENDER_CRYSTALLIZED_AMBER_BLOCK_ENTITY = new CrystallizedAmberBlockEntity(BlockPos.ZERO, DDBlocks.CRYSTALLIZED_AMBER.defaultBlockState().setValue(CrystallizedAmberBlock.FOSSILIZED, true));
     public static final CrystallizedAmberBlockEntity RENDER_SMOOTH_CRYSTALLIZED_AMBER_BLOCK_ENTITY = new CrystallizedAmberBlockEntity(BlockPos.ZERO, DDBlocks.SMOOTH_CRYSTALLIZED_AMBER.defaultBlockState().setValue(CrystallizedAmberBlock.FOSSILIZED, true));
+    public static final CapeRackBlockEntity RENDER_CAPE_RACK_BLOCK_ENTITY = new CapeRackBlockEntity(BlockPos.ZERO, DDBlocks.CAPE_RACK.defaultBlockState());
 
     @Override
     public void onInitializeClient() {
@@ -150,6 +153,11 @@ public class DeeperDarkerClient implements ClientModInitializer {
             BlockState state = RENDER_SMOOTH_CRYSTALLIZED_AMBER_BLOCK_ENTITY.getBlockState();
             Minecraft.getInstance().getBlockRenderer().getModelRenderer().renderModel(matrices.last(), vertexConsumers.getBuffer(Sheets.translucentCullBlockSheet()), state, Minecraft.getInstance().getBlockRenderer().getBlockModel(state), 1.0f, 1.0f, 1.0f, light, overlay);
             Minecraft.getInstance().getBlockEntityRenderDispatcher().renderItem(RENDER_SMOOTH_CRYSTALLIZED_AMBER_BLOCK_ENTITY, matrices, vertexConsumers, light, overlay);
+        });
+        BuiltinItemRendererRegistry.INSTANCE.register(DDBlockItems.CAPE_RACK, (stack, mode, matrices, vertexConsumers, light, overlay) -> {
+            RENDER_CAPE_RACK_BLOCK_ENTITY.setOwner(stack.get(DataComponents.PROFILE));
+            RENDER_CAPE_RACK_BLOCK_ENTITY.setType(stack.get(DDDataComponents.CAPE_RACK_TYPE));
+            Minecraft.getInstance().getBlockEntityRenderDispatcher().renderItem(RENDER_CAPE_RACK_BLOCK_ENTITY, matrices, vertexConsumers, light, overlay);
         });
 
         CrystallizedAmberBlockRenderer.addContentRenderer(CrystallizedAmberContentType.ENTITY, CrystallizedAmberBlockRenderer.renderEntityType(CrystallizedAmberEntity::type, CrystallizedAmberEntity::rotation));
