@@ -122,6 +122,8 @@ public class DDCreativeTab {
         entries.accept(DDBlocks.SCULK_GRIME_GLASS_PANE);
         entries.accept(DDBlocks.SCULK_PERMAFROST);
         entries.accept(DDBlocks.SNOWY_SCULK_PERMAFROST);
+        entries.accept(DDBlocks.DARK_SCULK_PERMAFROST);
+        entries.accept(DDBlocks.SNOWY_DARK_SCULK_PERMAFROST);
         entries.accept(DDBlocks.BLOOMING_SCULK_STONE);
         entries.accept(DDBlocks.BLOOMING_MOSS_BLOCK);
         entries.accept(DDBlocks.ECHO_SOIL);

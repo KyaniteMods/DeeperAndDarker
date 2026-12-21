@@ -221,7 +221,7 @@ public class DDBlocks {
     public static final Block SCULK_PERMAFROST = register("sculk_permafrost", new Block(BlockBehaviour.Properties.ofFullCopy(SCULK_STONE).strength(1.5f, 4f).mapColor(MapColor.ICE)));
     public static final Block SNOWY_SCULK_PERMAFROST = register("snowy_sculk_permafrost", new Block(BlockBehaviour.Properties.ofFullCopy(SCULK_STONE).strength(1.5f, 4f).mapColor(MapColor.SNOW)));
     public static final Block DARK_SCULK_PERMAFROST = register("dark_sculk_permafrost", new Block(BlockBehaviour.Properties.ofFullCopy(SCULK_PERMAFROST).strength(2.5f, 6f).mapColor(MapColor.DIAMOND)));
-    public static final Block SNOWY_DARK_SCULK_PERMAFROST = register("dark_snowy_sculk_permafrost", new Block(BlockBehaviour.Properties.ofFullCopy(SNOWY_SCULK_PERMAFROST).strength(2.5f, 6f).mapColor(MapColor.SNOW)));
+    public static final Block SNOWY_DARK_SCULK_PERMAFROST = register("snowy_dark_sculk_permafrost", new Block(BlockBehaviour.Properties.ofFullCopy(SNOWY_SCULK_PERMAFROST).strength(2.5f, 6f).mapColor(MapColor.SNOW)));
     public static final Block SCULK_TUBERS = registerWithoutItem("sculk_tubers", new SculkTubersBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT).offsetType(BlockBehaviour.OffsetType.XYZ).mapColor(state -> state.getValue(BlockStateProperties.SNOWY) ? MapColor.SNOW : MapColor.GRASS)));
     public static final Block ICICLE = register("icicle", new IcicleBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.POINTED_DRIPSTONE).mapColor(MapColor.ICE).friction(0.98f).randomTicks().strength(0.25f).sound(SoundType.GLASS).lightLevel(state -> 3)));
 

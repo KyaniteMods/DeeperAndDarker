@@ -318,7 +318,7 @@
                     "then_run": {
                       "type": "minecraft:block",
                       "result_state": {
-                        "Name": "deeperdarker:dark_snowy_sculk_permafrost"
+                        "Name": "deeperdarker:snowy_dark_sculk_permafrost"
                       }
                     }
                   },

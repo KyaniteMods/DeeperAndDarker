@@ -183,6 +183,7 @@ public class DDENLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add(DDBlocks.GLOOMSLATE_EMERALD_ORE, "Gloomslate Emerald Ore");
         translationBuilder.add(DDBlocks.GLOOMSLATE_LAPIS_ORE, "Gloomslate Lapis Lazuli Ore");
         translationBuilder.add(DDBlocks.GLOOMSLATE_DIAMOND_ORE, "Gloomslate Diamond Ore");
+        translationBuilder.add(DDBlocks.GLOOMSLATE_LEAD_ORE, "Gloomslate Lead Ore");
         translationBuilder.add(DDBlocks.RAW_LEAD_BLOCK, "Block of Raw Lead");
         translationBuilder.add(DDBlocks.LEAD_BLOCK, "Block of Lead");
         translationBuilder.add(DDItems.RAW_LEAD, "Raw Lead");
