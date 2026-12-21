@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "deeperdarker:purity_soul"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "components": {
+                "deeperdarker:cape_rack_type": "deeperdarker:sculk_millipede"
+              },
+              "function": "minecraft:set_components"
+            }
+          ],
+          "name": "deeperdarker:cape_rack"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}

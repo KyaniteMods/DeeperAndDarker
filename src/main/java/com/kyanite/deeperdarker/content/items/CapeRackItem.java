@@ -1,7 +1,10 @@
 package com.kyanite.deeperdarker.content.items;
 
+import com.kyanite.deeperdarker.content.CapeRackType;
+import com.kyanite.deeperdarker.content.DDBlockItems;
 import com.kyanite.deeperdarker.content.items.components.DDDataComponents;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -22,5 +25,11 @@ public class CapeRackItem extends BlockItem {
             itemStack.get(DDDataComponents.CAPE_RACK_TYPE).value().description()
                     .ifPresent(component -> list.add(component.copy().withStyle(ChatFormatting.GRAY)));
         }
+    }
+
+    public static ItemStack of(Holder<CapeRackType> type) {
+        ItemStack stack = new ItemStack(DDBlockItems.CAPE_RACK);
+        stack.set(DDDataComponents.CAPE_RACK_TYPE, type);
+        return stack;
     }
 }

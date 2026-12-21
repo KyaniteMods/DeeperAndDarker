@@ -64,7 +64,7 @@ public class CapeRackRenderer implements BlockEntityRenderer<CapeRackBlockEntity
         poseStack.mulPose(Axis.YN.rotationDegrees(direction.getOpposite().toYRot()));
         poseStack.translate(-0.5f, 0.0f, -0.5f);
         poseStack.translate(0.5f, 1.5f, 0.5f);
-        poseStack.scale(-1.0f, -1.0f, 0.999f);
+        poseStack.scale(-0.999f, -1.0f, 0.999f);
         rack.render(poseStack, multiBufferSource.getBuffer(rackRenderType), light, overlay);
         poseStack.popPose();
 

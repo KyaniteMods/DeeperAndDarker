@@ -1,9 +1,8 @@
 package com.kyanite.deeperdarker.util.datagen.loot;
 
 import com.kyanite.deeperdarker.DeeperDarker;
-import com.kyanite.deeperdarker.content.DDBlockItems;
-import com.kyanite.deeperdarker.content.DDEntities;
-import com.kyanite.deeperdarker.content.DDItems;
+import com.kyanite.deeperdarker.content.*;
+import com.kyanite.deeperdarker.content.items.components.DDDataComponents;
 import com.kyanite.deeperdarker.util.DDTags;
 import com.kyanite.deeperdarker.util.SetPaintingVariantFunction;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
@@ -22,6 +21,7 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.EmptyLootItem;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.EnchantedCountIncreaseFunction;
+import net.minecraft.world.level.storage.loot.functions.SetComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
@@ -29,6 +29,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceWit
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
+import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 import java.util.function.BiConsumer;
@@ -49,6 +50,7 @@ public class DDEntityLootTableProvider extends SimpleFabricLootTableProvider {
     public static final ResourceKey<LootTable> OVERCAST_VESSEL = ResourceKey.create(Registries.LOOT_TABLE, DeeperDarker.id("entities/overcast_vessel"));
     public static final ResourceKey<LootTable> ACID_SPRITE = ResourceKey.create(Registries.LOOT_TABLE, DeeperDarker.id("entities/acid_sprite"));
     public static final ResourceKey<LootTable> OVERSEER = ResourceKey.create(Registries.LOOT_TABLE, DeeperDarker.id("entities/overseer"));
+    public static final ResourceKey<LootTable> SCULK_MILLIPEDE = ResourceKey.create(Registries.LOOT_TABLE, DeeperDarker.id("entities/sculk_millipede"));
 
     private final HolderLookup.Provider provider;
 
@@ -63,6 +65,8 @@ public class DDEntityLootTableProvider extends SimpleFabricLootTableProvider {
 
     @Override
     public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> biConsumer) {
+        HolderLookup.RegistryLookup<CapeRackType> capeRackLookup = provider.lookupOrThrow(CapeRackType.RESOURCE_KEY);
+
         biConsumer.accept(ANGLER_FISH, LootTable.lootTable());
         biConsumer.accept(SCULK_CENTIPEDE, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
                 .add(LootItem.lootTableItem(Items.STRING)
@@ -104,7 +108,13 @@ public class DDEntityLootTableProvider extends SimpleFabricLootTableProvider {
                         .add(LootItem.lootTableItem(DDItems.KEYBRAND))
                 )
                 .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
-                        .add(LootItem.lootTableItem(DDBlockItems.PATIENCE_SOUL))));
+                        .add(LootItem.lootTableItem(DDBlockItems.PATIENCE_SOUL)))
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+                        .add(EmptyLootItem.emptyItem().setWeight(5))
+                        .add(LootItem.lootTableItem(DDBlockItems.CAPE_RACK)
+                                .apply(SetComponentsFunction.setComponent(DDDataComponents.CAPE_RACK_TYPE, capeRackLookup.getOrThrow(CapeRackTypes.BLOOMING_GOLEM))))
+                )
+        );
 
         biConsumer.accept(OVERCAST_VESSEL, LootTable.lootTable()
                 .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
@@ -114,6 +124,11 @@ public class DDEntityLootTableProvider extends SimpleFabricLootTableProvider {
                         .add(EmptyLootItem.emptyItem().setWeight(2))
                         .add(LootItem.lootTableItem(Items.PAINTING)
                                 .apply(SetPaintingVariantFunction.withTag(DDTags.Paintings.ANCIENT)))
+                )
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+                        .add(EmptyLootItem.emptyItem().setWeight(5))
+                        .add(LootItem.lootTableItem(DDBlockItems.CAPE_RACK)
+                                .apply(SetComponentsFunction.setComponent(DDDataComponents.CAPE_RACK_TYPE, capeRackLookup.getOrThrow(CapeRackTypes.OVERCAST_VESSEL))))
                 )
         );
         biConsumer.accept(POTTY, LootTable.lootTable());
@@ -128,6 +143,22 @@ public class DDEntityLootTableProvider extends SimpleFabricLootTableProvider {
         biConsumer.accept(OVERSEER, LootTable.lootTable()
                 .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
                         .add(LootItem.lootTableItem(DDBlockItems.CORRUPTION_SOUL))
+                )
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+                        .add(EmptyLootItem.emptyItem().setWeight(5))
+                        .add(LootItem.lootTableItem(DDBlockItems.CAPE_RACK)
+                                .apply(SetComponentsFunction.setComponent(DDDataComponents.CAPE_RACK_TYPE, capeRackLookup.getOrThrow(CapeRackTypes.OVERSEER))))
+                )
+        );
+
+        biConsumer.accept(SCULK_MILLIPEDE, LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+                        .add(LootItem.lootTableItem(DDBlockItems.PURITY_SOUL))
+                )
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+                        .add(EmptyLootItem.emptyItem().setWeight(5))
+                        .add(LootItem.lootTableItem(DDBlockItems.CAPE_RACK)
+                                .apply(SetComponentsFunction.setComponent(DDDataComponents.CAPE_RACK_TYPE, capeRackLookup.getOrThrow(CapeRackTypes.SCULK_MILLIPEDE))))
                 )
         );
     }
