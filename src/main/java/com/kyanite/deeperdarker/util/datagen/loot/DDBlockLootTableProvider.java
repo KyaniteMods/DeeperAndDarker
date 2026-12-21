@@ -273,7 +273,7 @@ public class DDBlockLootTableProvider extends FabricBlockLootTableProvider {
 
         dropSelf(DDBlocks.DEAD_MANS_CHEST);
         dropSelf(DDBlocks.SCULK_ALTAR);
-        dropSelf(DDBlocks.CAPE_RACK);
+        add(DDBlocks.CAPE_RACK, LootTable.lootTable().withPool(applyExplosionCondition(DDBlockItems.CAPE_RACK, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0f)).add(LootItem.lootTableItem(DDBlockItems.CAPE_RACK).apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY).include(DDDataComponents.CAPE_RACK_TYPE))))));
     }
 
     public LootTable.Builder createDoublePlantWithoutSeedDrops(Block largePlant, Block plant) {
