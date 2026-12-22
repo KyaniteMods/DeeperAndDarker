@@ -9,6 +9,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
@@ -16,25 +17,33 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.SkinManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.component.ResolvableProfile;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Matrix4f;
 
 public class CapeRackRenderer implements BlockEntityRenderer<CapeRackBlockEntity> {
     public static final ResourceLocation DEFAULT_RACK_TEXTURE = DeeperDarker.id("textures/entity/cape_rack/wooden.png");
     public static final ResourceLocation DEFAULT_CAPE_TEXTURE = DeeperDarker.id("textures/entity/cape_rack/cape/default.png");
 
     public static final String RACK = "rack";
+
+    private final EntityRenderDispatcher entityRenderer;
     private final ModelPart rack;
     private final ModelPart cape;
 
     public CapeRackRenderer(BlockEntityRendererProvider.Context context) {
+        entityRenderer = context.getEntityRenderer();
         ModelPart rackModel = context.bakeLayer(DDModelLayers.CAPE_RACK);
         rack = rackModel.getChild(RACK);
         ModelPart playerModel = context.bakeLayer(DDModelLayers.CAPE_RACK_PLAYER);
@@ -80,6 +89,17 @@ public class CapeRackRenderer implements BlockEntityRenderer<CapeRackBlockEntity
         cape.y = -15.0f;
         cape.render(poseStack, vertexConsumer, light, OverlayTexture.NO_OVERLAY);
         poseStack.popPose();
+
+        HitResult hitResult = Minecraft.getInstance().hitResult;
+        if (hitResult == null || hitResult.getType() != HitResult.Type.BLOCK || !((BlockHitResult) hitResult).getBlockPos().equals(blockEntity.getBlockPos())) {
+            return;
+        }
+
+        if (blockEntity.getCustomName() != null) {
+            renderNameTag(blockEntity.getCustomName(), poseStack, multiBufferSource, light);
+        } else if (blockEntity.getOwnerProfile() == null || blockEntity.getOwnerProfile().gameProfile().getName() != null) {
+            renderNameTag(Component.literal(blockEntity.getOwnerProfile().gameProfile().getName()), poseStack, multiBufferSource, light);
+        }
     }
 
     public static float getRotationState(BlockPos pos, float partialTicks, long gameTime) {
@@ -102,5 +122,20 @@ public class CapeRackRenderer implements BlockEntityRenderer<CapeRackBlockEntity
             return RenderType.entityTranslucent(DEFAULT_RACK_TEXTURE);
         }
         return RenderType.entityTranslucent(type.value().texture().withPrefix("textures/").withSuffix(".png"));
+    }
+
+    protected void renderNameTag(Component component, PoseStack poseStack, MultiBufferSource multiBufferSource, int light) {
+        poseStack.pushPose();
+        poseStack.translate(0.5f, 1.0f, 0.5f);
+        poseStack.mulPose(entityRenderer.cameraOrientation());
+        poseStack.scale(0.025f, -0.025f, 0.025f);
+        Matrix4f matrix4f = poseStack.last().pose();
+        float backgroundOpacity = Minecraft.getInstance().options.getBackgroundOpacity(0.25f);
+        int alpha = (int)(backgroundOpacity * 255.0f) << 24;
+        Font font = Minecraft.getInstance().font;
+        float x = -font.width(component) / 2;
+        font.drawInBatch(component, x, 0.0f, 0x20FFFFFF, false, matrix4f, multiBufferSource, Font.DisplayMode.SEE_THROUGH, alpha, light);
+        font.drawInBatch(component, x, 0.0f, -1, false, matrix4f, multiBufferSource, Font.DisplayMode.NORMAL, 0, light);
+        poseStack.popPose();
     }
 }

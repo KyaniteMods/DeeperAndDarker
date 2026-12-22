@@ -11,8 +11,10 @@ import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.item.component.ResolvableProfile;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.SkullBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -21,10 +23,15 @@ import org.jetbrains.annotations.Nullable;
 public class CapeRackBlockEntity extends BlockEntity {
     private static final String TAG_PROFILE = "profile";
     private static final String TAG_TYPE = "type";
+    private static final String TAG_IS_WAXED = "is_waxed";
+    private static final String TAG_CUSTOM_NAME = "custom_name";
     @Nullable
     private ResolvableProfile owner;
     @Nullable
     private Holder<CapeRackType> type;
+    @Nullable
+    private Component customName;
+    private boolean isWaxed;
 
     public CapeRackBlockEntity(BlockPos blockPos, BlockState blockState) {
         super(DDBlockEntities.CAPE_RACK, blockPos, blockState);
@@ -39,6 +46,10 @@ public class CapeRackBlockEntity extends BlockEntity {
         if (type != null) {
             compoundTag.put(TAG_TYPE, CapeRackType.CODEC.encodeStart(NbtOps.INSTANCE, type).getOrThrow());
         }
+        if (customName != null) {
+            compoundTag.putString(TAG_CUSTOM_NAME, Component.Serializer.toJson(customName, provider));
+        }
+        compoundTag.putBoolean(TAG_IS_WAXED, isWaxed);
     }
 
     @Override
@@ -54,6 +65,10 @@ public class CapeRackBlockEntity extends BlockEntity {
                     .resultOrPartial(string -> DeeperDarker.LOGGER.error("Failed to load type from cape rack: {}", string))
                     .ifPresent(this::setType);
         }
+        if (compoundTag.contains(TAG_CUSTOM_NAME, CompoundTag.TAG_STRING)) {
+            customName = parseCustomNameSafe(compoundTag.getString(TAG_CUSTOM_NAME), provider);
+        }
+        isWaxed = compoundTag.getBoolean(TAG_IS_WAXED);
     }
 
     @Nullable
@@ -65,24 +80,48 @@ public class CapeRackBlockEntity extends BlockEntity {
         return type;
     }
 
+    public @Nullable Component getCustomName() {
+        return customName;
+    }
+
+    public boolean isWaxed() {
+        return isWaxed;
+    }
+
     public ClientboundBlockEntityDataPacket getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider provider) {
-        return this.saveCustomOnly(provider);
+        return saveCustomOnly(provider);
     }
 
     public void setOwner(@Nullable ResolvableProfile resolvableProfile) {
         synchronized (this) {
-            this.owner = resolvableProfile;
+            owner = resolvableProfile;
         }
-        this.updateOwnerProfile();
+        updateOwnerProfile();
     }
 
-    public void setType(Holder<CapeRackType> type) {
+    public void setType(@Nullable Holder<CapeRackType> type) {
         this.type = type;
+    }
+
+    public void setCustomName(@Nullable Component customName) {
+        this.customName = customName;
+    }
+
+    public boolean setWaxed(boolean isWaxed) {
+        if (this.isWaxed != isWaxed) {
+            this.isWaxed = isWaxed;
+            setChanged();
+            if (hasLevel()) {
+                getLevel().sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), Block.UPDATE_ALL);
+            }
+            return true;
+        }
+        return false;
     }
 
     private void updateOwnerProfile() {
@@ -101,6 +140,7 @@ public class CapeRackBlockEntity extends BlockEntity {
         super.applyImplicitComponents(dataComponentInput);
         this.setOwner(dataComponentInput.get(DataComponents.PROFILE));
         this.setType(dataComponentInput.get(DDDataComponents.CAPE_RACK_TYPE));
+        this.setCustomName(dataComponentInput.get(DataComponents.CUSTOM_NAME));
     }
 
     @Override
@@ -108,6 +148,7 @@ public class CapeRackBlockEntity extends BlockEntity {
         super.collectImplicitComponents(builder);
         builder.set(DataComponents.PROFILE, owner);
         builder.set(DDDataComponents.CAPE_RACK_TYPE, type);
+        builder.set(DataComponents.CUSTOM_NAME, customName);
     }
 
     @Override
@@ -115,5 +156,6 @@ public class CapeRackBlockEntity extends BlockEntity {
         super.removeComponentsFromTag(compoundTag);
         compoundTag.remove(TAG_PROFILE);
         compoundTag.remove(TAG_TYPE);
+        compoundTag.remove(TAG_CUSTOM_NAME);
     }
 }

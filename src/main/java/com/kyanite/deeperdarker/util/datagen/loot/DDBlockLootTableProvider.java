@@ -273,7 +273,7 @@ public class DDBlockLootTableProvider extends FabricBlockLootTableProvider {
 
         dropSelf(DDBlocks.DEAD_MANS_CHEST);
         dropSelf(DDBlocks.SCULK_ALTAR);
-        add(DDBlocks.CAPE_RACK, LootTable.lootTable().withPool(applyExplosionCondition(DDBlockItems.CAPE_RACK, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0f)).add(LootItem.lootTableItem(DDBlockItems.CAPE_RACK).apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY).include(DDDataComponents.CAPE_RACK_TYPE))))));
+        capeRackDrop(DDBlocks.CAPE_RACK);
     }
 
     public LootTable.Builder createDoublePlantWithoutSeedDrops(Block largePlant, Block plant) {
@@ -302,5 +302,9 @@ public class DDBlockLootTableProvider extends FabricBlockLootTableProvider {
                         .add(LootItem.lootTableItem(DDBlockItems.ICE_LILY)
                                 .apply(SetComponentsFunction.setComponent(DDDataComponents.NO_FLOWER, Unit.INSTANCE).when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(IceLilyBlock.HAS_FLOWER, false))))
                         ));
+    }
+
+    private void capeRackDrop(Block block) {
+        add(block, LootTable.lootTable().withPool(applyExplosionCondition(DDBlockItems.CAPE_RACK, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0f)).add(LootItem.lootTableItem(DDBlockItems.CAPE_RACK).apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY).include(DDDataComponents.CAPE_RACK_TYPE))))));
     }
 }
