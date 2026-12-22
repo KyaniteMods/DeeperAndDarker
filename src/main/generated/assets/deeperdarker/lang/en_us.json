@@ -558,6 +558,8 @@
   "text.config.deeperdarker.option.client.wardenHeartPulses.tooltip": "Determines if the Heart of the Deep should\nemit a random pulsing sound.",
   "text.config.deeperdarker.option.client.whiteFog": "White Fog",
   "text.config.deeperdarker.option.client.whiteFog.tooltip": "Changes the Otherside fog to be white instead of\nblack.",
+  "text.config.deeperdarker.option.server.acidSpriteRequiresFullArmor": "Acid Sprite Requires Full Armor",
+  "text.config.deeperdarker.option.server.acidSpriteRequiresFullArmor.tooltip": "Determines if Acid Sprites will trade with the player with\na full set instead of only one radioactive armor piece.",
   "text.config.deeperdarker.option.server.cancelDummyBlockEntityWarning": "Cancel DUMMY Block Entity Warning",
   "text.config.deeperdarker.option.server.cancelDummyBlockEntityWarning.tooltip": "Disables console logs related to block entities not found\nat a location. This is meant for developers and only applies\nto the Otherside.",
   "text.config.deeperdarker.option.server.generatedPortalHeight": "Generated Portal Height",

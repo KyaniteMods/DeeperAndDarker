@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.7,
+  "group": "lead_ingot",
+  "ingredient": {
+    "item": "deeperdarker:raw_lead"
+  },
+  "result": {
+    "id": "deeperdarker:lead_ingot"
+  }
+}
