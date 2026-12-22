@@ -17,8 +17,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
 public class CapeRackBlockEntity extends BlockEntity {
-    private static final String TAG_PROFILE = "profile";
-    private static final String TAG_TYPE = "type";
+    public static final String TAG_PROFILE = "profile";
+    public static final String TAG_TYPE = "type";
     @Nullable
     private GameProfile owner;
     @Nullable

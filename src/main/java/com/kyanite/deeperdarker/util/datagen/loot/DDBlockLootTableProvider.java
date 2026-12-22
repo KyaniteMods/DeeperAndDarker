@@ -5,6 +5,8 @@ import com.kyanite.deeperdarker.content.DDItems;
 import com.kyanite.deeperdarker.content.blocks.SculkBerryBlock;
 import com.kyanite.deeperdarker.content.blocks.vegetation.GlowingVinesPlantBlock;
 import com.kyanite.deeperdarker.content.blocks.vegetation.IceLilyBlock;
+import com.kyanite.deeperdarker.content.entities.blocks.CapeRackBlockEntity;
+import com.kyanite.deeperdarker.content.items.CapeRackItem;
 import com.kyanite.deeperdarker.content.items.IceLilyItem;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider;
@@ -15,6 +17,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.data.loot.packs.VanillaBlockLoot;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
@@ -29,6 +32,9 @@ import net.minecraft.world.level.storage.loot.predicates.BonusLevelTableConditio
 import net.minecraft.world.level.storage.loot.predicates.LocationCheck;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
+import net.minecraft.world.level.storage.loot.providers.nbt.ContextNbtProvider;
+import net.minecraft.world.level.storage.loot.providers.nbt.NbtProvider;
+import net.minecraft.world.level.storage.loot.providers.nbt.NbtProviders;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
@@ -261,7 +267,7 @@ public class DDBlockLootTableProvider extends FabricBlockLootTableProvider {
 
         dropSelf(DDBlocks.DEAD_MANS_CHEST);
         dropSelf(DDBlocks.SCULK_ALTAR);
-        dropSelf(DDBlocks.CAPE_RACK);
+        add(DDBlocks.CAPE_RACK, LootTable.lootTable().withPool(applyExplosionCondition(DDItems.CAPE_RACK, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0f)).add(LootItem.lootTableItem(DDItems.CAPE_RACK).apply(CopyNbtFunction.copyData(ContextNbtProvider.BLOCK_ENTITY).copy(CapeRackBlockEntity.TAG_TYPE, CapeRackItem.TAG_CAPE_RACK_TYPE))))));
     }
 
     public LootTable.Builder createDoublePlantWithoutSeedDrops(Block largePlant, Block plant) {

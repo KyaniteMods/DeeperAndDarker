@@ -11,6 +11,19 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:copy_nbt",
+              "ops": [
+                {
+                  "op": "replace",
+                  "source": "type",
+                  "target": "deeperdarker:cape_rack_type"
+                }
+              ],
+              "source": "block_entity"
+            }
+          ],
           "name": "deeperdarker:cape_rack"
         }
       ],
