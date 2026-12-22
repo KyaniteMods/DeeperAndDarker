@@ -142,6 +142,8 @@ public class DDRecipeProvider extends FabricRecipeProvider {
         oreBlasting(output, Collections.singletonList(DDBlocks.GLOOMSLATE_DIAMOND_ORE), RecipeCategory.MISC, Items.DIAMOND, 1.0f, 100, "diamond");
         oreSmelting(output, Collections.singletonList(DDBlocks.GLOOMSLATE_LEAD_ORE), RecipeCategory.MISC, DDItems.LEAD_INGOT, 0.7f, 200, "lead_ingot");
         oreBlasting(output, Collections.singletonList(DDBlocks.GLOOMSLATE_LEAD_ORE), RecipeCategory.MISC, DDItems.LEAD_INGOT, 0.7f, 100, "lead_ingot");
+        oreSmelting(output, Collections.singletonList(DDItems.RAW_LEAD), RecipeCategory.MISC, DDItems.LEAD_INGOT, 0.7f, 100, "lead_ingot");
+        oreBlasting(output, Collections.singletonList(DDItems.RAW_LEAD), RecipeCategory.MISC, DDItems.LEAD_INGOT, 0.7f, 100, "lead_ingot");
 
         nineBlockStorageRecipes(output, RecipeCategory.MISC, DDItems.RAW_LEAD, RecipeCategory.BUILDING_BLOCKS, DDBlocks.RAW_LEAD_BLOCK);
         nineBlockStorageRecipes(output, RecipeCategory.MISC, DDItems.LEAD_INGOT, RecipeCategory.BUILDING_BLOCKS, DDBlocks.LEAD_BLOCK);
