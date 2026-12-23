@@ -152,10 +152,13 @@ public class AcidSprite extends Monster implements Merchant {
     public boolean isFriendlyPlayer(LivingEntity entity) {
         if (!(entity instanceof Player player)) return false;
         if (player.getAbilities().invulnerable) return true;
+        boolean requiresFullArmor = DeeperDarker.CONFIG.server.acidSpriteRequiresFullArmor();
         for (ItemStack stack : entity.getArmorSlots()) {
-            if (!stack.is(DDTags.Items.ALLOWS_ACID_SPRITE_TRADES)) return false;
+            boolean allowsTrading = stack.is(DDTags.Items.ALLOWS_ACID_SPRITE_TRADES);
+            if (allowsTrading && !requiresFullArmor) return true;
+            if (!allowsTrading && requiresFullArmor) return false;
         }
-        return true;
+        return requiresFullArmor;
     }
 
     @Override

@@ -44,6 +44,8 @@ public class DDConfigModel {
         @RangeConstraint(min = 1.0, max = 128.0)
         public int sculkMillipedeSize = 30;
 
+        public boolean acidSpriteRequiresFullArmor = false;
+
         @RestartRequired
         @ExcludeFromScreen
         public boolean createCompatibility = true;
