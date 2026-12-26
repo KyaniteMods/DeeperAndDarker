@@ -106,7 +106,7 @@ public class CapeRackRenderer implements BlockEntityRenderer<CapeRackBlockEntity
 
         if (blockEntity.getCustomName() != null) {
             renderNameTag(blockEntity.getCustomName(), poseStack, multiBufferSource, light);
-        } else if (blockEntity.getOwnerProfile() == null || blockEntity.getOwnerProfile().getName() != null) {
+        } else if (blockEntity.getOwnerProfile() != null && blockEntity.getOwnerProfile().getName() != null) {
             renderNameTag(Component.literal(blockEntity.getOwnerProfile().getName()), poseStack, multiBufferSource, light);
         }
     }
