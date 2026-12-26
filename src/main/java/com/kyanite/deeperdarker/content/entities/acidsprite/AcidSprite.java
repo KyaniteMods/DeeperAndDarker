@@ -1,6 +1,7 @@
 package com.kyanite.deeperdarker.content.entities.acidsprite;
 
 import com.google.common.collect.Sets;
+import com.kyanite.deeperdarker.DeeperDarker;
 import com.kyanite.deeperdarker.content.DDItems;
 import com.kyanite.deeperdarker.content.DDSounds;
 import com.kyanite.deeperdarker.content.entities.Bubblox;
