@@ -98,7 +98,7 @@ public class CapeRackRenderer implements BlockEntityRenderer<CapeRackBlockEntity
 
         if (blockEntity.getCustomName() != null) {
             renderNameTag(blockEntity.getCustomName(), poseStack, multiBufferSource, light);
-        } else if (blockEntity.getOwnerProfile() == null || blockEntity.getOwnerProfile().gameProfile().getName() != null) {
+        } else if (blockEntity.getOwnerProfile() != null && blockEntity.getOwnerProfile().gameProfile().getName() != null) {
             renderNameTag(Component.literal(blockEntity.getOwnerProfile().gameProfile().getName()), poseStack, multiBufferSource, light);
         }
     }
