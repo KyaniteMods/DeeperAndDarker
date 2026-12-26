@@ -3,6 +3,7 @@ package com.kyanite.deeperdarker.content.items;
 import com.kyanite.deeperdarker.content.CapeRackType;
 import com.kyanite.deeperdarker.content.DDItems;
 import com.mojang.authlib.GameProfile;
+import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -40,6 +41,7 @@ public class CapeRackItem extends BlockItem {
             HolderLookup.RegistryLookup<CapeRackType> lookup = level.registryAccess().lookupOrThrow(CapeRackType.RESOURCE_KEY);
             lookup.get(optionalType.get())
                     .flatMap(reference -> reference.value().description())
+                    .map(component -> component.copy().withStyle(ChatFormatting.GRAY))
                     .ifPresent(list::add);
         }
     }
