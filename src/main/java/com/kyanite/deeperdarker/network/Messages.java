@@ -33,7 +33,10 @@ public class Messages {
             }
             if(player.isFallFlying() && player.getInventory().armor.get(2).is(DDItems.SOUL_ELYTRA) && !player.getCooldowns().isOnCooldown(DDItems.SOUL_ELYTRA) && DeeperDarker.CONFIG.server.soulElytraCooldown() != -1) {
                 Vec3 lookAngle = player.getLookAngle();
-                player.addDeltaMovement(lookAngle.multiply(1.5f, 1.5f, 1.5f));
+
+                final double boostMultiplier = DeeperDarker.CONFIG.server.soulElytraBoostMultiplier();
+                player.addDeltaMovement(lookAngle.multiply(boostMultiplier, boostMultiplier, boostMultiplier));
+
                 responseSender.sendPacket(new ClientboundSetEntityMotionPacket(player));
                 lookAngle = lookAngle.reverse();
                 for (int i = 0; i < 5; i++) {
